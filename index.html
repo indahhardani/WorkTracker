@@ -164,9 +164,12 @@
 
     /* Controls & Forms */
     .ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
-    .fl{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}
-    .fl button,.fl select{flex:none}
+    .fl{display:flex;align-items:center;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}
+    .fl button,.fl select{flex:none;margin:0;padding:6px 11px;font-size:12px;line-height:1.2}
+    .fl select{max-width:148px}
+    @media(max-width:539px){.fl{flex-wrap:wrap;overflow-x:visible;gap:6px}.fl select{max-width:46vw}}
     .ch button,.fl button{border:1px solid var(--glb);background:var(--gl);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);box-shadow:var(--glr),0 4px 10px rgba(79,86,158,.08);color:var(--tx);border-radius:999px;padding:7px 14px;font:600 13px/1.2 inherit;cursor:pointer;transition:all .16s ease}
+    .fl button{padding:6px 11px;font-size:12px}
     .ch button:hover,.fl button:hover{background:var(--gls);transform:translateY(-1px)}
     .ch .on,.fl .on{background:var(--acp);color:#fff;border-color:rgba(255,255,255,.65)}
     .iw{position:relative;display:flex;align-items:center}
