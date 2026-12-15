@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Work Tracker">
-  <title>Work Tracker — Regulatory & Technical Compliance</title>
+  <title>Work Tracker — Regulatory &amp; Technical Compliance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +22,9 @@
       --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(124, 134, 219, 0.22);
       --glass-sh: 0 12px 28px -10px rgba(79, 86, 158, 0.22), 0 4px 12px -4px rgba(112, 130, 214, 0.14);
       --tx: #23274a;
+      --tx-hex: #23274a;
       --mu: rgba(35, 39, 74, 0.68);
+      --mu-svg: rgba(35, 39, 74, 0.72);
       --ac: #5b6cf9;
       --ac-pill: rgba(91, 108, 249, 0.88);
       --red: #d9385a;
@@ -51,7 +53,9 @@
         --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.34), inset 0 -2px 5px rgba(10, 14, 34, 0.45);
         --glass-sh: 0 14px 32px -10px rgba(6, 9, 24, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.35);
         --tx: #f4f6ff;
+        --tx-hex: #f4f6ff;
         --mu: rgba(244, 246, 255, 0.68);
+        --mu-svg: rgba(244, 246, 255, 0.72);
         --ac: #8b9bff;
         --ac-pill: rgba(124, 142, 255, 0.86);
         --red: #ff8ca3;
@@ -702,7 +706,7 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 9px;
       padding: 13px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       background: var(--glass);
       backdrop-filter: var(--blur);
       -webkit-backdrop-filter: var(--blur);
@@ -729,6 +733,27 @@
       padding: 9px 11px;
       font-size: 13px;
       border-radius: 14px;
+    }
+
+    .active-df-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .df-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--ac-pill);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      cursor: pointer;
     }
 
     .dash-grid-2 {
@@ -786,7 +811,8 @@
       transition: opacity 0.16s ease;
     }
 
-    .donut-seg:hover {
+    .donut-seg:hover,
+    .donut-seg.active {
       opacity: 0.85;
     }
 
@@ -809,8 +835,9 @@
       transition: background 0.15s ease;
     }
 
-    .leg-row:hover {
-      background: rgba(255, 255, 255, 0.35);
+    .leg-row:hover,
+    .leg-row.active {
+      background: rgba(255, 255, 255, 0.38);
     }
 
     .leg-left {
@@ -860,6 +887,13 @@
       background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.45);
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bar-group:hover,
+    .bar-group.selected {
+      background: rgba(255, 255, 255, 0.38);
+      border-color: var(--glass-border);
     }
 
     .bar-top {
@@ -1320,7 +1354,6 @@
     // Menu order: Dashboard first, then My Work, Tasks, Projects
     let me, mem = [], brands = [], prj = [], tasks = [], tab = 'dash', F = {}, X = {}, T = null, timer;
     let DF = { period: 'all', brand: '', pic: '', status: '' };
-    let hoveredDonut = null;
     let drawerOpen = false;
     let deferredInstallPrompt = null;
     let splashDismissed = false;
@@ -1375,7 +1408,16 @@
       setTimeout(() => {
         const sp = $('#splash');
         if (sp) sp.classList.add('hide');
-      }, 280);
+      }, 260);
+    }
+
+    async function signOutApp() {
+      try {
+        clearTimeout(timer);
+        if (typeof sb.removeAllChannels === 'function') await sb.removeAllChannels();
+        await sb.auth.signOut();
+      } catch (_) {}
+      location.reload();
     }
 
     // ---------- Chrome PWA Install Support ----------
@@ -1612,7 +1654,7 @@
                 <span>${esc(me?.email || '')}</span>
               </div>
               ${deferredInstallPrompt ? `<button type="button" class="pill-btn primary" onclick="installApp()">⬇ Install App</button>` : ''}
-              <button type="button" class="pill-btn" onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>
+              <button type="button" class="pill-btn" onclick="signOutApp()">Sign out</button>
             </div>
           </aside>
 
@@ -1625,7 +1667,7 @@
               </div>
               <div class="hdr-actions">
                 ${deferredInstallPrompt ? `<button type="button" class="pill-btn primary" onclick="installApp()">Install</button>` : ''}
-                <button type="button" class="pill-btn" onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>
+                <button type="button" class="pill-btn" onclick="signOutApp()">Sign out</button>
               </div>
             </header>
             <main>${view}</main>
@@ -1640,6 +1682,15 @@
       else if (k !== 'tugas') F = {};
       render();
       scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpTasksFromDash(extraFilter) {
+      const next = Object.assign({}, extraFilter || {});
+      if (DF.brand && !next.brand) next.brand = DF.brand;
+      if (DF.pic && !next.pic) next.pic = DF.pic;
+      if (DF.period === 'week' && !next.q) next.q = 'wk';
+      if (DF.period === 'overdue' && !next.q) next.q = 'late';
+      go('tugas', next);
     }
 
     const card = t => {
@@ -1677,20 +1728,23 @@
     function vTasks() {
       let list = tasks.filter(t => F.status ? t.status === F.status : t.status !== 'selesai');
       if (F.mine) list = list.filter(t => t.pic_id === me.id);
-      if (F.brand) list = list.filter(t => t.brand_id == F.brand);
-      if (F.project) list = list.filter(t => t.project_id == F.project);
+      if (F.pic) list = list.filter(t => String(t.pic_id) === String(F.pic));
+      if (F.brand) list = list.filter(t => String(t.brand_id) === String(F.brand));
+      if (F.project) list = list.filter(t => String(t.project_id) === String(F.project));
       if (F.q === 'late') list = list.filter(t => t.terlambat);
       if (F.q === 'wait') list = list.filter(t => t.status === 'menunggu');
       if (F.q === 'wk') list = list.filter(t => t.minggu_ini);
 
       const QN = { late: 'Overdue', wait: 'Waiting', wk: 'This week' };
-      const pn = F.project ? prj.find(p => p.id == F.project)?.nama : '';
+      const pn = F.project ? prj.find(p => String(p.id) === String(F.project))?.nama : '';
+      const picName = F.pic ? mem.find(m => String(m.id) === String(F.pic))?.nama : '';
 
       return `
         <div class="fl">
           <button type="button" class="${F.mine ? 'on' : ''}" onclick="F.mine=!F.mine;render()">Mine</button>
           ${F.q ? `<button type="button" class="on" onclick="delete F.q;render()">${esc(QN[F.q])} ✕</button>` : ''}
-          ${F.project ? `<button type="button" class="on" onclick="delete F.project;render()">${esc(pn)} ✕</button>` : ''}
+          ${F.project ? `<button type="button" class="on" onclick="delete F.project;render()">${esc(pn || 'Project')} ✕</button>` : ''}
+          ${F.pic ? `<button type="button" class="on" onclick="delete F.pic;render()">${esc(picName || 'Member')} ✕</button>` : ''}
           <select aria-label="Filter by brand" onchange="F.brand=this.value;render()">${opt(brands.map(b => [b.id, b.nama]), F.brand, 'All brands')}</select>
           <select aria-label="Filter by status" onchange="F.status=this.value;render()">${opt(Object.entries(ST).map(([k, v]) => [k, v[0]]), F.status, 'Open tasks')}</select>
         </div>
@@ -1724,10 +1778,28 @@
       render();
     }
 
+    function toggleMemberFilter(picId) {
+      DF.pic = String(DF.pic) === String(picId) ? '' : String(picId);
+      render();
+    }
+
     function resetDF() {
       DF = { period: 'all', brand: '', pic: '', status: '' };
-      hoveredDonut = null;
       render();
+    }
+
+    function hoverDonutItem(idx, label, val, pct, total, defaultMain, defaultSub) {
+      const mainEl = $('#donut_main_txt');
+      const subEl = $('#donut_sub_txt');
+      if (mainEl) mainEl.textContent = idx >= 0 ? String(val) : String(total);
+      if (subEl) subEl.textContent = idx >= 0 ? `${label} (${pct}%)` : defaultSub;
+
+      document.querySelectorAll('.donut-seg').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+      document.querySelectorAll('.leg-row').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
     }
 
     function filteredDashboardData() {
@@ -1764,31 +1836,30 @@
       const circ = 2 * Math.PI * r;
 
       let offset = 0;
-      const circles = total > 0
-        ? segments.filter(s => s.value > 0).map(s => {
+      const nonZero = segments.filter(s => s.value > 0);
+      const circles = nonZero.length
+        ? nonZero.map((s, i) => {
             const frac = s.value / total;
             const len = frac * circ;
+            const pct = total ? Math.round((s.value / total) * 100) : 0;
             const el = `<circle class="donut-seg" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="18"
               stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"
               transform="rotate(-90 ${cx} ${cy})"
-              onmouseenter="hoveredDonut='${esc(s.label)}';render()"
-              onmouseleave="hoveredDonut=null;render()"
+              onmouseenter="hoverDonutItem(${i},'${esc(s.label)}',${s.value},${pct},${total},'${esc(centerTitle)}','${esc(centerSub)}')"
+              onmouseleave="hoverDonutItem(-1,'',0,0,${total},'${esc(centerTitle)}','${esc(centerSub)}')"
               onclick="${s.onClick || ''}"></circle>`;
             offset += len;
             return el;
           }).join('')
         : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="18"></circle>`;
 
-      const activeSeg = hoveredDonut ? segments.find(s => s.label === hoveredDonut) : null;
-      const displayMain = activeSeg ? activeSeg.value : total;
-      const displaySub = activeSeg
-        ? `${activeSeg.label} (${total ? Math.round((activeSeg.value / total) * 100) : 0}%)`
-        : centerSub;
-
       const legendHtml = segments.map(s => {
         const pct = total ? Math.round((s.value / total) * 100) : 0;
+        const activeIdx = s.value > 0 ? nonZero.findIndex(x => x.label === s.label) : -1;
         return `
-          <div class="leg-row" onclick="${s.onClick || ''}" onmouseenter="hoveredDonut='${esc(s.label)}';render()" onmouseleave="hoveredDonut=null;render()">
+          <div class="leg-row" onclick="${s.onClick || ''}"
+            onmouseenter="hoverDonutItem(${activeIdx},'${esc(s.label)}',${s.value},${pct},${total},'${esc(centerTitle)}','${esc(centerSub)}')"
+            onmouseleave="hoverDonutItem(-1,'',0,0,${total},'${esc(centerTitle)}','${esc(centerSub)}')">
             <span class="leg-left"><span class="leg-dot" style="background:${s.color}"></span>${esc(s.label)}</span>
             <span><b>${s.value}</b> <span class="sec-sub">(${pct}%)</span></span>
           </div>`;
@@ -1798,8 +1869,8 @@
         <div class="donut-wrap">
           <svg class="donut-svg" viewBox="0 0 156 156" role="img" aria-label="${esc(centerTitle)}">
             ${circles}
-            <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="currentColor" font-size="22" font-weight="800">${displayMain}</text>
-            <text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="10.5" font-weight="600">${esc(displaySub)}</text>
+            <text id="donut_main_txt" x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--tx-hex)" font-size="22" font-weight="800">${total}</text>
+            <text id="donut_sub_txt" x="${cx}" y="${cy + 15}" text-anchor="middle" fill="var(--mu-svg)" font-size="10.5" font-weight="600">${esc(centerSub)}</text>
           </svg>
           <div class="donut-legend">${legendHtml}</div>
         </div>`;
@@ -1817,8 +1888,8 @@
       const waitOverdue = overdue.filter(t => t.status === 'menunggu').length;
       const overdueSub = overdue.length ? `${ownOverdue} mine · ${waitOverdue} waiting` : 'On schedule';
 
-      const kpiBox = (n, l, c, q, sub) =>
-        `<div class="s clickable" onclick="go('tugas',{q:'${q}'})"><b style="color:${c || 'inherit'}">${n}</b><small>${l}</small>${sub ? `<span class="sub-note">${esc(sub)}</span>` : ''}</div>`;
+      const kpiBox = (n, l, c, extra, sub) =>
+        `<div class="s clickable" onclick="jumpTasksFromDash(${JSON.stringify(extra)})"><b style="color:${c || 'inherit'}">${n}</b><small>${l}</small>${sub ? `<span class="sub-note">${esc(sub)}</span>` : ''}</div>`;
 
       const stageList = [
         ['perencanaan', 'Planning', '#60a5fa'],
@@ -1847,11 +1918,11 @@
       }));
 
       const donutSegments = [
-        { label: 'Not Started', value: fTasks.filter(t => t.status === 'belum').length, color: '#94a3b8', onClick: "go('tugas',{status:'belum'})" },
-        { label: 'In Progress', value: fTasks.filter(t => t.status === 'dikerjakan').length, color: '#60a5fa', onClick: "go('tugas',{status:'dikerjakan'})" },
-        { label: 'Waiting', value: waiting.length, color: '#fbbf24', onClick: "go('tugas',{q:'wait'})" },
-        { label: 'On Hold', value: fTasks.filter(t => t.status === 'ditahan').length, color: '#c084fc', onClick: "go('tugas',{status:'ditahan'})" },
-        { label: 'Done', value: done.length, color: '#4ade80', onClick: "go('tugas',{status:'selesai'})" }
+        { label: 'Not Started', value: fTasks.filter(t => t.status === 'belum').length, color: '#94a3b8', onClick: "jumpTasksFromDash({status:'belum'})" },
+        { label: 'In Progress', value: fTasks.filter(t => t.status === 'dikerjakan').length, color: '#60a5fa', onClick: "jumpTasksFromDash({status:'dikerjakan'})" },
+        { label: 'Waiting', value: waiting.length, color: '#fbbf24', onClick: "jumpTasksFromDash({q:'wait'})" },
+        { label: 'On Hold', value: fTasks.filter(t => t.status === 'ditahan').length, color: '#c084fc', onClick: "jumpTasksFromDash({status:'ditahan'})" },
+        { label: 'Done', value: done.length, color: '#4ade80', onClick: "jumpTasksFromDash({status:'selesai'})" }
       ];
 
       const wl = mem.filter(m => m.aktif).map(m => {
@@ -1873,6 +1944,18 @@
       }).filter(b => b.open + b.done > 0);
 
       const risky = actPrj.filter(p => p.kesehatan === 'berisiko');
+
+      const periodLabels = { week: 'This Week', month: 'This Month', overdue: 'Overdue Only' };
+      const selectedBrandName = DF.brand ? brands.find(b => String(b.id) === String(DF.brand))?.nama : '';
+      const selectedPicName = DF.pic ? mem.find(m => String(m.id) === String(DF.pic))?.nama : '';
+      const selectedStatusLabel = DF.status ? ST[DF.status]?.[0] : '';
+
+      const activeChips = [
+        DF.period !== 'all' ? ['Period: ' + (periodLabels[DF.period] || DF.period), "setDF('period','all')"] : null,
+        DF.brand ? ['Brand: ' + (selectedBrandName || DF.brand), "setDF('brand','')"] : null,
+        DF.pic ? ['Member: ' + (selectedPicName || DF.pic), "setDF('pic','')"] : null,
+        DF.status ? ['Status: ' + (selectedStatusLabel || DF.status), "setDF('status','')"] : null
+      ].filter(Boolean);
 
       return `
         <h2>Compliance Dashboard</h2>
@@ -1907,12 +1990,16 @@
           </div>
         </div>
 
+        ${activeChips.length ? `<div class="active-df-bar">${activeChips.map(([txt, act]) =>
+          `<button type="button" class="df-chip" onclick="${act}">${esc(txt)} ✕</button>`
+        ).join('')}</div>` : ''}
+
         <div class="st kpi-5">
           <div class="s clickable" onclick="go('proyek')"><b style="color:var(--ac)">${actPrj.length}</b><small>Active Projects</small><span class="sub-note">${fPrj.length} total</span></div>
-          ${kpiBox(waiting.length, 'Waiting', 'var(--amb)', 'wait', 'External / PIC')}
-          ${kpiBox(open.length, 'Open Tasks', 'inherit', '', `${done.length} completed`)}
-          ${kpiBox(overdue.length, 'Overdue', 'var(--red)', 'late', overdueSub)}
-          <div class="s clickable" onclick="go('tugas',{status:'selesai'})"><b style="color:var(--grn)">${done.length}</b><small>Completed</small><span class="sub-note">${fTasks.length ? Math.round((done.length / fTasks.length) * 100) : 0}% rate</span></div>
+          ${kpiBox(waiting.length, 'Waiting', 'var(--amb)', { q: 'wait' }, 'External / PIC')}
+          ${kpiBox(open.length, 'Open Tasks', 'inherit', {}, `${done.length} completed`)}
+          ${kpiBox(overdue.length, 'Overdue', 'var(--red)', { q: 'late' }, overdueSub)}
+          ${kpiBox(done.length, 'Completed', 'var(--grn)', { status: 'selesai' }, `${fTasks.length ? Math.round((done.length / fTasks.length) * 100) : 0}% rate`)}
         </div>
 
         <div class="sec-hdr">
@@ -1942,16 +2029,17 @@
           <div>
             <div class="sec-hdr" style="margin-top:6px">
               <h3>Team Performance</h3>
-              <span class="sec-sub">Open vs Done vs Overdue</span>
+              <span class="sec-sub">Click member to toggle filter</span>
             </div>
             <div class="c static-card">
               ${wl.length ? `<div class="bar-chart">${wl.map(w => {
                 const pOpen = (w.open / maxMember) * 100;
                 const pDone = (w.done / maxMember) * 100;
+                const isSel = String(DF.pic) === String(w.id);
                 return `
-                  <div class="bar-group" onclick="setDF('pic','${esc(w.id)}')">
+                  <div class="bar-group ${isSel ? 'selected' : ''}" onclick="toggleMemberFilter('${esc(w.id)}')">
                     <div class="bar-top">
-                      <span>${esc(w.n)}</span>
+                      <span>${esc(w.n)}${isSel ? ' ✓' : ''}</span>
                       <span class="m" style="margin-top:0">${w.open} open · ${w.done} done${w.late ? ` · <span class="late">${w.late} late</span>` : ''}</span>
                     </div>
                     <div class="stacked-bar">
@@ -1981,7 +2069,7 @@
           <span class="sec-sub">Click a brand to filter tasks</span>
         </div>
         ${bl.length ? bl.map(b => `
-          <div class="c" onclick="go('tugas',{brand:${b.id}})">
+          <div class="c" onclick="jumpTasksFromDash({brand:${b.id}})">
             <div class="r">
               <b>${esc(b.n)}</b>
               <span class="pill" style="color:var(--tx);background:rgba(255,255,255,0.45)">${b.pct}% done</span>
@@ -1996,7 +2084,7 @@
       sheet(
         `<h3 style="margin-top:0">Update status</h3>` +
         Object.entries(ST).map(([k, v]) =>
-          `<button class="b2" style="width:100%;margin:6px 0;text-align:left;background:${v[2]};color:${v[1]}" onclick="setSt(${id},'${k}')">${esc(v[0])}</button>`
+          `<button type="button" class="b2" style="width:100%;margin:6px 0;text-align:left;background:${v[2]};color:${v[1]}" onclick="setSt(${id},'${k}')">${esc(v[0])}</button>`
         ).join('')
       );
     }
@@ -2050,8 +2138,8 @@
         </details>
         ${t ? '<div id="rw" class="activity-box">Loading activity…</div>' : ''}
         <div class="g2" style="margin-top:14px">
-          ${t ? `<button class="b2" onclick="delT(${id})">Delete</button>` : '<span></span>'}
-          <button class="b1" onclick="saveT(${id || 0})">Save</button>
+          ${t ? `<button type="button" class="b2" onclick="delT(${id})">Delete</button>` : '<span></span>'}
+          <button type="button" class="b1" onclick="saveT(${id || 0})">Save</button>
         </div>`);
 
       if (t) {
@@ -2125,7 +2213,10 @@
         ${chips('th', TH)}
         <label>Notes</label>
         <textarea id="p_c" rows="2" placeholder="Scope or regulatory milestone notes…">${esc(p?.catatan || '')}</textarea>
-        <button class="b1" style="width:100%;margin-top:14px" onclick="saveP(${id || 0})">Save</button>`);
+        <div class="g2" style="margin-top:14px">
+          ${p ? `<button type="button" class="b2" onclick="delP(${id})">Delete</button>` : '<span></span>'}
+          <button type="button" class="b1" onclick="saveP(${id || 0})">Save</button>
+        </div>`);
     }
 
     async function saveP(id) {
@@ -2151,6 +2242,12 @@
       closeS();
       toast('Saved ✓');
       load();
+    }
+
+    async function delP(id) {
+      if (!confirm('Delete this project?')) return;
+      const { error } = await sb.from('projects').delete().eq('id', id);
+      error ? toast(error.message) : (closeS(), toast('Deleted'), load());
     }
 
     init();
