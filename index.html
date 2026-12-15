@@ -13,1301 +13,199 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <style>
-    :root {
-      --bg-grad: linear-gradient(135deg, #c6b8ff 0%, #b4c8ff 46%, #a6ddf7 100%);
-      --glass: rgba(255, 255, 255, 0.44);
-      --glass-strong: rgba(255, 255, 255, 0.65);
-      --glass-field: rgba(255, 255, 255, 0.54);
-      --glass-border: rgba(255, 255, 255, 0.82);
-      --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(124, 134, 219, 0.22);
-      --glass-sh: 0 12px 28px -10px rgba(79, 86, 158, 0.22), 0 4px 12px -4px rgba(112, 130, 214, 0.14);
-      --tx: #23274a;
-      --tx-hex: #23274a;
-      --mu: rgba(35, 39, 74, 0.68);
-      --mu-svg: rgba(35, 39, 74, 0.72);
-      --ac: #5b6cf9;
-      --ac-pill: rgba(91, 108, 249, 0.88);
-      --red: #d9385a;
-      --red-bg: rgba(255, 198, 212, 0.68);
-      --amb: #b86b00;
-      --amb-bg: rgba(255, 232, 179, 0.72);
-      --grn: #167c56;
-      --grn-bg: rgba(196, 244, 224, 0.7);
-      --blu: #2558c9;
-      --blu-bg: rgba(204, 225, 255, 0.72);
-      --pur: #6d3fd9;
-      --pur-bg: rgba(226, 210, 255, 0.72);
-      --gry: rgba(35, 39, 74, 0.74);
-      --gry-bg: rgba(236, 240, 252, 0.64);
-      --blur: blur(22px) saturate(155%);
-      --sb-w: 248px;
+    :root{
+      --bg:linear-gradient(135deg,#c6b8ff 0%,#b4c8ff 46%,#a6ddf7 100%);
+      --gl:rgba(255,255,255,.44);--gls:rgba(255,255,255,.65);--glf:rgba(255,255,255,.54);
+      --glb:rgba(255,255,255,.82);
+      --glr:inset 0 1.5px 1px rgba(255,255,255,.92),inset 0 -2px 4px rgba(124,134,219,.22);
+      --glsh:0 12px 28px -10px rgba(79,86,158,.22),0 4px 12px -4px rgba(112,130,214,.14);
+      --tx:#23274a;--mu:rgba(35,39,74,.68);--mus:rgba(35,39,74,.72);
+      --ac:#5b6cf9;--acp:rgba(91,108,249,.88);
+      --red:#d9385a;--redb:rgba(255,198,212,.68);--amb:#b86b00;--ambb:rgba(255,232,179,.72);
+      --grn:#167c56;--grnb:rgba(196,244,224,.7);--blu:#2558c9;--blub:rgba(204,225,255,.72);
+      --pur:#6d3fd9;--purb:rgba(226,210,255,.72);--gry:rgba(35,39,74,.74);--gryb:rgba(236,240,252,.64);
+      --bl:blur(22px) saturate(155%);--sb:248px;
     }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-grad: linear-gradient(135deg, #2a2154 0%, #1d2954 48%, #163b57 100%);
-        --glass: rgba(255, 255, 255, 0.11);
-        --glass-strong: rgba(255, 255, 255, 0.18);
-        --glass-field: rgba(255, 255, 255, 0.13);
-        --glass-border: rgba(255, 255, 255, 0.28);
-        --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.34), inset 0 -2px 5px rgba(10, 14, 34, 0.45);
-        --glass-sh: 0 14px 32px -10px rgba(6, 9, 24, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.35);
-        --tx: #f4f6ff;
-        --tx-hex: #f4f6ff;
-        --mu: rgba(244, 246, 255, 0.68);
-        --mu-svg: rgba(244, 246, 255, 0.72);
-        --ac: #8b9bff;
-        --ac-pill: rgba(124, 142, 255, 0.86);
-        --red: #ff8ca3;
-        --red-bg: rgba(145, 34, 62, 0.48);
-        --amb: #ffd17a;
-        --amb-bg: rgba(138, 86, 12, 0.48);
-        --grn: #7ef2be;
-        --grn-bg: rgba(18, 96, 66, 0.48);
-        --blu: #8ec0ff;
-        --blu-bg: rgba(28, 66, 145, 0.48);
-        --pur: #cfaeff;
-        --pur-bg: rgba(84, 42, 155, 0.48);
-        --gry: rgba(244, 246, 255, 0.76);
-        --gry-bg: rgba(255, 255, 255, 0.15);
+    @media(prefers-color-scheme:dark){
+      :root{
+        --bg:linear-gradient(135deg,#2a2154 0%,#1d2954 48%,#163b57 100%);
+        --gl:rgba(255,255,255,.11);--gls:rgba(255,255,255,.18);--glf:rgba(255,255,255,.13);
+        --glb:rgba(255,255,255,.28);
+        --glr:inset 0 1.5px 1px rgba(255,255,255,.34),inset 0 -2px 5px rgba(10,14,34,.45);
+        --glsh:0 14px 32px -10px rgba(6,9,24,.55),0 4px 12px -4px rgba(0,0,0,.35);
+        --tx:#f4f6ff;--mu:rgba(244,246,255,.68);--mus:rgba(244,246,255,.72);
+        --ac:#8b9bff;--acp:rgba(124,142,255,.86);
+        --red:#ff8ca3;--redb:rgba(145,34,62,.48);--amb:#ffd17a;--ambb:rgba(138,86,12,.48);
+        --grn:#7ef2be;--grnb:rgba(18,96,66,.48);--blu:#8ec0ff;--blub:rgba(28,66,145,.48);
+        --pur:#cfaeff;--purb:rgba(84,42,155,.48);--gry:rgba(244,246,255,.76);--gryb:rgba(255,255,255,.15);
       }
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      min-height: 100%;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg-grad) fixed;
-      color: var(--tx);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
-      line-height: 1.45;
-      font-variant-numeric: tabular-nums;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    body::before,
-    body::after {
-      content: '';
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-      filter: blur(64px);
-    }
-
-    body::before {
-      width: 360px;
-      height: 360px;
-      top: -90px;
-      left: -80px;
-      background: rgba(255, 255, 255, 0.38);
-    }
-
-    body::after {
-      width: 400px;
-      height: 400px;
-      bottom: 40px;
-      right: -90px;
-      background: rgba(154, 173, 255, 0.35);
-    }
-
-    /* ---------- Liquid Glass Splash Screen ---------- */
-    #splash {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: var(--bg-grad);
-      transition: opacity 0.42s ease, transform 0.42s ease, visibility 0.42s ease;
-    }
-
-    #splash.hide {
-      opacity: 0;
-      transform: scale(1.03);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-card {
-      position: relative;
-      width: 100%;
-      max-width: 350px;
-      padding: 32px 26px;
-      border-radius: 30px;
-      text-align: center;
-      background: var(--glass-strong);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), var(--glass-sh);
-      overflow: hidden;
-    }
-
-    .splash-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
-      transform: translateX(-120%);
-      animation: shimmerSweep 2.1s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes shimmerSweep {
-      0% { transform: translateX(-120%); }
-      65%, 100% { transform: translateX(120%); }
-    }
-
-    .splash-emblem {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 16px;
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      background: var(--glass-field);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), 0 0 26px rgba(255, 255, 255, 0.55);
-      animation: pulseOrb 2s ease-in-out infinite;
-    }
-
-    @keyframes pulseOrb {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-3px) scale(1.03); }
-    }
-
-    .splash-title {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
-
-    .splash-sub {
-      margin: 5px 0 20px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--mu);
-    }
-
-    .splash-track {
-      height: 5px;
-      width: 100%;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      overflow: hidden;
-    }
-
-    .splash-fill {
-      height: 100%;
-      width: 45%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), var(--ac));
-      animation: splashBar 1.25s ease-in-out infinite;
-    }
-
-    @keyframes splashBar {
-      0% { transform: translateX(-80%); width: 45%; }
-      50% { width: 65%; }
-      100% { transform: translateX(190%); width: 45%; }
-    }
-
-    .splash-status {
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--mu);
-    }
-
-    /* ---------- App Shell & Left Sidebar ---------- */
-    .shell {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-    }
-
-    aside.sidebar {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      bottom: 14px;
-      width: var(--sb-w);
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px 14px;
-      border-radius: 26px;
-      background: var(--glass-strong);
-      backdrop-filter: blur(26px) saturate(165%);
-      -webkit-backdrop-filter: blur(26px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), var(--glass-sh);
-      transform: translateX(calc(-100% - 28px));
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    aside.sidebar.open {
-      transform: translateX(0);
-    }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      background: rgba(20, 24, 52, 0.34);
-      backdrop-filter: blur(6px);
-      display: none;
-    }
-
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .sb-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 8px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-    }
-
-    .sb-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      flex: none;
-      background: var(--glass-field);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim);
-    }
-
-    .sb-brand-text b {
-      display: block;
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .sb-brand-text small {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--mu);
-      margin-top: 2px;
-      line-height: 1.25;
-    }
-
-    .sb-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 14px;
-    }
-
-    .sb-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 17px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--mu);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.18s ease;
-    }
-
-    .sb-item:hover {
-      color: var(--tx);
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    .sb-item.on {
-      color: var(--tx);
-      font-weight: 700;
-      background: var(--glass-field);
-      border-color: var(--glass-border);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.88), 0 4px 12px rgba(79, 86, 158, 0.12);
-    }
-
-    .sb-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sb-item-icon {
-      font-size: 17px;
-      line-height: 1;
-    }
-
-    .sb-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      color: var(--tx);
-    }
-
-    .sb-footer {
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .sb-user {
-      padding: 8px 10px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      font-size: 12px;
-    }
-
-    .sb-user b {
-      display: block;
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sb-user span {
-      display: block;
-      color: var(--mu);
-      font-size: 11px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .content-col {
-      min-height: 100vh;
-    }
-
-    @media (min-width: 860px) {
-      aside.sidebar {
-        transform: translateX(0);
-      }
-      .drawer-backdrop,
-      .menu-toggle-btn {
-        display: none !important;
-      }
-      .content-col {
-        padding-left: calc(var(--sb-w) + 28px);
-      }
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 12;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: calc(12px + env(safe-area-inset-top)) 18px 12px;
-      background: var(--glass-strong);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border-bottom: 1px solid var(--glass-border);
-      box-shadow: 0 4px 20px rgba(79, 86, 158, 0.08);
-    }
-
-    .hdr-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .menu-toggle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim);
-      color: var(--tx);
-      cursor: pointer;
-    }
-
-    .glass-orb {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 12px rgba(255, 255, 255, 0.65);
-    }
-
-    header b {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .hdr-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill-btn {
-      background: var(--glass);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), 0 4px 12px rgba(79, 86, 158, 0.1);
-      color: var(--tx);
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 12.5px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease;
-    }
-
-    .pill-btn:hover {
-      background: var(--glass-strong);
-      transform: translateY(-1px);
-    }
-
-    .pill-btn.primary {
-      background: var(--ac-pill);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.65);
-    }
-
-    main {
-      position: relative;
-      z-index: 1;
-      padding: 18px 16px calc(124px + env(safe-area-inset-bottom));
-      max-width: 940px;
-      margin: 0 auto;
-    }
-
-    h2 {
-      margin: 4px 0 14px;
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
-
-    h3 {
-      margin: 22px 0 10px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--mu);
-    }
-
-    .fab {
-      position: fixed;
-      right: 22px;
-      bottom: calc(24px + env(safe-area-inset-bottom));
-      width: 58px;
-      height: 58px;
-      border-radius: 20px;
-      background: var(--glass-strong);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), var(--glass-sh);
-      color: var(--tx);
-      font-size: 30px;
-      font-weight: 500;
-      line-height: 1;
-      cursor: pointer;
-      z-index: 16;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .fab:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.75);
-    }
-
-    .fab:active {
-      transform: scale(0.95);
-    }
-
-    .c {
-      background: var(--glass);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), var(--glass-sh);
-      border-radius: 22px;
-      padding: 15px 17px;
-      margin-bottom: 12px;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .c:hover {
-      transform: translateY(-2px);
-      background: var(--glass-strong);
-    }
-
-    .c.static-card {
-      cursor: default;
-    }
-
-    .c.static-card:hover {
-      transform: none;
-      background: var(--glass);
-    }
-
-    .r {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .r b {
-      font-weight: 700;
-      font-size: 15.5px;
-      letter-spacing: -0.01em;
-    }
-
-    .m {
-      color: var(--mu);
-      font-size: 13px;
-      margin-top: 6px;
-      font-weight: 500;
-    }
-
-    .late {
-      color: var(--red);
-      font-weight: 700;
-    }
-
-    .pill {
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 2px 6px rgba(79, 86, 158, 0.08);
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .pill:hover {
-      transform: scale(1.04);
-    }
-
-    .st {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 11px;
-      margin-bottom: 14px;
-    }
-
-    .st.kpi-5 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (min-width: 720px) {
-      .st.kpi-5 {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    .s {
-      background: var(--glass);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), var(--glass-sh);
-      border-radius: 22px;
-      padding: 14px 10px;
-      text-align: center;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .s.clickable {
-      cursor: pointer;
-    }
-
-    .s.clickable:hover {
-      transform: translateY(-2px);
-      background: var(--glass-strong);
-    }
-
-    .s b {
-      display: block;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    .s small {
-      display: block;
-      margin-top: 4px;
-      color: var(--mu);
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-
-    .s .sub-note {
-      display: block;
-      margin-top: 4px;
-      font-size: 10.5px;
-      color: var(--mu);
-      opacity: 0.9;
-    }
-
-    .dash-filters {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      padding: 13px;
-      margin-bottom: 10px;
-      background: var(--glass);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), var(--glass-sh);
-      border-radius: 22px;
-    }
-
-    @media (min-width: 720px) {
-      .dash-filters {
-        grid-template-columns: repeat(5, 1fr);
-        align-items: end;
-      }
-    }
-
-    .dash-filters .f-item label {
-      margin-top: 0;
-      margin-bottom: 3px;
-      font-size: 10.5px;
-    }
-
-    .dash-filters .f-item select {
-      margin: 0;
-      padding: 9px 11px;
-      font-size: 13px;
-      border-radius: 14px;
-    }
-
-    .active-df-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .df-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--ac-pill);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      cursor: pointer;
-    }
-
-    .dash-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 760px) {
-      .dash-grid-2 {
-        grid-template-columns: 1.15fr 1fr;
-      }
-    }
-
-    .sec-hdr {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin: 22px 0 10px;
-    }
-
-    .sec-hdr h3 {
-      margin: 0;
-    }
-
-    .sec-sub {
-      font-size: 12px;
-      color: var(--mu);
-      font-weight: 500;
-    }
-
-    .donut-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    @media (min-width: 540px) {
-      .donut-wrap {
-        flex-direction: row;
-        align-items: center;
-      }
-    }
-
-    .donut-svg {
-      width: 156px;
-      height: 156px;
-      flex: none;
-    }
-
-    .donut-seg {
-      cursor: pointer;
-      transition: opacity 0.16s ease;
-    }
-
-    .donut-seg:hover,
-    .donut-seg.active {
-      opacity: 0.85;
-    }
-
-    .donut-legend {
-      flex: 1;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .leg-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      padding: 5px 8px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .leg-row:hover,
-    .leg-row.active {
-      background: rgba(255, 255, 255, 0.38);
-    }
-
-    .leg-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-    }
-
-    .leg-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex: none;
-    }
-
-    .metric-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .metric-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      padding: 4px 0;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
-    }
-
-    .metric-row:last-child {
-      border-bottom: 0;
-    }
-
-    .bar-chart {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .bar-group {
-      padding: 8px 10px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .bar-group:hover,
-    .bar-group.selected {
-      background: rgba(255, 255, 255, 0.38);
-      border-color: var(--glass-border);
-    }
-
-    .bar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .stacked-bar {
-      height: 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
-      border: 1px solid var(--glass-border);
-      overflow: hidden;
-      display: flex;
-    }
-
-    .stacked-seg {
-      height: 100%;
-      transition: width 0.3s ease;
-    }
-
-    .bar {
-      height: 10px;
-      background: rgba(255, 255, 255, 0.28);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 2px rgba(79, 86, 158, 0.14);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-
-    .bar i {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.58));
-      border-radius: 999px;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
-      transition: width 0.35s ease;
-    }
-
-    .ch {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 8px 0 12px;
-    }
-
-    .ch button,
-    .fl button {
-      border: 1px solid var(--glass-border);
-      background: var(--glass);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      box-shadow: var(--glass-rim), 0 4px 10px rgba(79, 86, 158, 0.08);
-      color: var(--tx);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .ch button:hover,
-    .fl button:hover {
-      background: var(--glass-strong);
-      transform: translateY(-1px);
-    }
-
-    .ch .on,
-    .fl .on {
-      background: var(--ac-pill);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.65);
-    }
-
-    .fl {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-
-    .fl::-webkit-scrollbar {
-      display: none;
-    }
-
-    .fl button,
-    .fl select {
-      flex: none;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      background: var(--glass-field);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      box-shadow: var(--glass-rim), 0 4px 12px rgba(79, 86, 158, 0.06);
-      color: var(--tx);
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 500;
-      margin: 5px 0;
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .input-wrap input {
-      padding-right: 44px;
-    }
-
-    .eye-btn {
-      position: absolute;
-      right: 10px;
-      border: 0;
-      background: transparent;
-      color: var(--mu);
-      font-size: 16px;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 10px;
-    }
-
-    .eye-btn:hover {
-      color: var(--tx);
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      background: var(--glass-strong);
-      border-color: rgba(255, 255, 255, 0.95);
-    }
-
-    label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--mu);
-      display: block;
-      margin-top: 12px;
-      margin-bottom: 2px;
-    }
-
-    .g2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .b1,
-    .b2 {
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 13px 16px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .b1:active,
-    .b2:active {
-      transform: scale(0.98);
-    }
-
-    .b1 {
-      background: var(--ac-pill);
-      color: #fff;
-      box-shadow: var(--glass-rim), 0 8px 20px rgba(79, 86, 158, 0.25);
-    }
-
-    .b2 {
-      background: var(--glass);
-      color: var(--tx);
-      box-shadow: var(--glass-rim), 0 4px 12px rgba(79, 86, 158, 0.1);
-    }
-
-    .reset-btn {
-      padding: 9px 12px;
-      font-size: 12.5px;
-      border-radius: 14px;
-      width: 100%;
-    }
-
-    #sh {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 29, 61, 0.36);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: flex-end;
-      z-index: 30;
-    }
-
-    #sh .bx {
-      background: var(--glass-strong);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      max-height: 92vh;
-      overflow: auto;
-      border-radius: 28px 28px 0 0;
-      border: 1px solid var(--glass-border);
-      border-bottom: 0;
-      padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
-      box-shadow: var(--glass-rim), var(--glass-sh);
-    }
-
-    .sheet-handle {
-      width: 42px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--glass-border);
-      margin: 0 auto 14px;
-    }
-
-    .hid {
-      display: none;
-    }
-
-    .e {
-      color: var(--mu);
-      text-align: center;
-      padding: 28px 16px;
-      background: var(--glass);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px dashed var(--glass-border);
-      box-shadow: var(--glass-rim);
-      border-radius: 22px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    #tt {
-      position: fixed;
-      left: 50%;
-      top: 72px;
-      transform: translateX(-50%);
-      background: var(--glass-strong);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), var(--glass-sh);
-      color: var(--tx);
-      padding: 10px 18px;
-      border-radius: 999px;
-      z-index: 60;
-      display: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* ---------- Enhanced Liquid Glass Login ---------- */
-    .login-stage {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-
-    .lg {
-      width: 100%;
-      max-width: 400px;
-      padding: 28px 24px;
-      background: var(--glass-strong);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), var(--glass-sh);
-      border-radius: 28px;
-    }
-
-    .lg-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--tx);
-      background: var(--glass-field);
-      border: 1px solid var(--glass-border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .lg h2 {
-      margin: 0 0 5px;
-      font-size: 24px;
-    }
-
-    .lg p.sub {
-      margin: 0 0 18px;
-      color: var(--mu);
-      font-size: 13.5px;
-    }
-
-    .lg-err {
-      margin: 10px 0 0;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: var(--red-bg);
-      border: 1px solid rgba(217, 56, 90, 0.35);
-      color: var(--red);
-      font-size: 12.5px;
-      font-weight: 700;
-      display: none;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      margin-top: 10px;
-      font-weight: 600;
-    }
-
-    .edit-link {
-      color: var(--tx);
-      font-weight: 700;
-      font-size: 12.5px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    summary {
-      margin: 14px 0 6px;
-      color: var(--tx);
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-
-    .activity-box {
-      margin-top: 14px;
-      padding: 12px;
-      background: var(--glass-field);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim);
-      border-radius: 16px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--mu);
-    }
-
-    @media (min-width: 640px) {
-      main {
-        padding: 24px 24px calc(110px + env(safe-area-inset-bottom));
-      }
-      #sh {
-        align-items: center;
-        padding: 20px;
-      }
-      #sh .bx {
-        border-radius: 26px;
-        border-bottom: 1px solid var(--glass-border);
-        max-height: 86vh;
-      }
-      .sheet-handle {
-        display: none;
-      }
+    *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{min-height:100%}
+    body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--tx);font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;position:relative;overflow-x:hidden}
+    body::before,body::after{content:'';position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(64px)}
+    body::before{width:360px;height:360px;top:-90px;left:-80px;background:rgba(255,255,255,.38)}
+    body::after{width:400px;height:400px;bottom:40px;right:-90px;background:rgba(154,173,255,.35)}
+    .gl{background:var(--gl);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);border:1px solid var(--glb);box-shadow:var(--glr),var(--glsh)}
+    .gls{background:var(--gls);backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);border:1px solid var(--glb);box-shadow:var(--glr),var(--glsh)}
+
+    /* Splash */
+    #splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);transition:opacity .4s ease,transform .4s ease,visibility .4s ease}
+    #splash.hide{opacity:0;transform:scale(1.03);visibility:hidden;pointer-events:none}
+    .splash-card{position:relative;width:100%;max-width:350px;padding:32px 26px;border-radius:30px;text-align:center;overflow:hidden}
+    .splash-card::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);transform:translateX(-120%);animation:shimmer 2.1s ease-in-out infinite;pointer-events:none}
+    @keyframes shimmer{0%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+    .splash-em{width:72px;height:72px;margin:0 auto 16px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:32px;background:var(--glf);border:1px solid var(--glb);box-shadow:var(--glr),0 0 26px rgba(255,255,255,.55);animation:orb 2s ease-in-out infinite}
+    @keyframes orb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
+    .splash-track{height:5px;width:100%;border-radius:999px;background:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.5);overflow:hidden}
+    .splash-fill{height:100%;width:45%;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.95),var(--ac));animation:barRun 1.25s ease-in-out infinite}
+    @keyframes barRun{0%{transform:translateX(-80%);width:45%}50%{width:65%}100%{transform:translateX(190%);width:45%}}
+
+    /* Layout & Left Sidebar */
+    .shell{position:relative;z-index:1;min-height:100vh}
+    aside.sb{position:fixed;top:14px;left:14px;bottom:14px;width:var(--sb);z-index:25;display:flex;flex-direction:column;justify-content:space-between;padding:18px 14px;border-radius:26px;transform:translateX(calc(-100% - 28px));transition:transform .24s cubic-bezier(.22,1,.36,1)}
+    aside.sb.open{transform:translateX(0)}
+    .bd{position:fixed;inset:0;z-index:20;background:rgba(20,24,52,.34);backdrop-filter:blur(6px);display:none}
+    .bd.open{display:block}
+    .sb-hd{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;border-bottom:1px solid rgba(255,255,255,.4)}
+    .sb-ic{width:36px;height:36px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;background:var(--glf);border:1px solid var(--glb);box-shadow:var(--glr)}
+    .sb-nav{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+    .sb-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:17px;border:1px solid transparent;background:transparent;color:var(--mu);font:600 14px/1.2 inherit;cursor:pointer;text-align:left;transition:all .18s ease}
+    .sb-btn:hover{color:var(--tx);background:rgba(255,255,255,.28)}
+    .sb-btn.on{color:var(--tx);font-weight:700;background:var(--glf);border-color:var(--glb);box-shadow:inset 0 1px 1px rgba(255,255,255,.88),0 4px 12px rgba(79,86,158,.12)}
+    .sb-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gl);border:1px solid var(--glb);color:var(--tx)}
+    .sb-ft{padding-top:12px;border-top:1px solid rgba(255,255,255,.4);display:flex;flex-direction:column;gap:8px}
+    .sb-u{padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.45);font-size:12px}
+    .sb-u b,.sb-u span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sb-u span{color:var(--mu);font-size:11px}
+    .col{min-height:100vh}
+    @media(min-width:860px){aside.sb{transform:translateX(0)}.bd,.m-btn{display:none!important}.col{padding-left:calc(var(--sb) + 28px)}}
+
+    header{position:sticky;top:0;z-index:12;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--glb)}
+    .m-btn{width:38px;height:38px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:var(--tx);cursor:pointer}
+    .orb{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.78);border:1px solid var(--glb);box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.65)}
+    .pbtn{color:var(--tx);font:600 12.5px/1 inherit;padding:7px 14px;border-radius:999px;cursor:pointer;transition:transform .16s ease,background .16s ease}
+    .pbtn:hover{background:var(--gls);transform:translateY(-1px)}
+    .pbtn.pri{background:var(--acp);color:#fff;border-color:rgba(255,255,255,.65)}
+    main{position:relative;z-index:1;padding:18px 16px calc(124px + env(safe-area-inset-bottom));max-width:940px;margin:0 auto}
+    h2{margin:4px 0 14px;font-size:23px;font-weight:800;letter-spacing:-.025em}
+    h3{margin:22px 0 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
+
+    .fab{position:fixed;right:22px;bottom:calc(24px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:20px;color:var(--tx);font-size:30px;line-height:1;cursor:pointer;z-index:16;display:flex;align-items:center;justify-content:center;transition:transform .18s ease,background .18s ease}
+    .fab:hover{transform:translateY(-2px);background:rgba(255,255,255,.75)}
+    .fab:active{transform:scale(.95)}
+
+    .c{border-radius:22px;padding:15px 17px;margin-bottom:12px;cursor:pointer;transition:transform .18s ease,background .18s ease}
+    .c:hover{transform:translateY(-2px);background:var(--gls)}
+    .c.st-c{cursor:default}.c.st-c:hover{transform:none;background:var(--gl)}
+    .r{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .r b{font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+    .m{color:var(--mu);font-size:13px;margin-top:6px;font-weight:500}
+    .late{color:var(--red);font-weight:700}
+    .pill{border:1px solid var(--glb);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 2px 6px rgba(79,86,158,.08);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;transition:transform .15s ease}
+    .pill:hover{transform:scale(1.04)}
+
+    /* Dashboard & Stats */
+    .st{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}
+    .st.k5{grid-template-columns:repeat(2,1fr)}
+    @media(min-width:720px){.st.k5{grid-template-columns:repeat(5,1fr)}}
+    .s{border-radius:22px;padding:14px 10px;text-align:center;transition:transform .18s ease,background .18s ease}
+    .s.clk{cursor:pointer}.s.clk:hover{transform:translateY(-2px);background:var(--gls)}
+    .s b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+    .s small{display:block;margin-top:4px;color:var(--mu);font-size:11.5px;font-weight:600}
+    .s .sub{display:block;margin-top:4px;font-size:10.5px;color:var(--mu);opacity:.9}
+
+    .df{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:13px;margin-bottom:10px;border-radius:22px}
+    @media(min-width:720px){.df{grid-template-columns:repeat(5,1fr);align-items:end}}
+    .df label{margin:0 0 3px;font-size:10.5px}
+    .df select{margin:0;padding:9px 11px;font-size:13px;border-radius:14px}
+    .df-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+    .df-ch{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--acp);color:#fff;border:1px solid rgba(255,255,255,.65);cursor:pointer}
+
+    .g-dash{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:760px){.g-dash{grid-template-columns:1.15fr 1fr}}
+    .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 0 10px}
+    .sh h3{margin:0}.ss{font-size:12px;color:var(--mu);font-weight:500}
+
+    .donut-w{display:flex;flex-direction:column;align-items:center;gap:14px}
+    @media(min-width:540px){.donut-w{flex-direction:row}}
+    .donut-svg{width:156px;height:156px;flex:none}
+    .donut-seg{cursor:pointer;transition:opacity .16s ease}.donut-seg:hover,.donut-seg.act{opacity:.85}
+    .donut-leg{flex:1;width:100%;display:flex;flex-direction:column;gap:7px}
+    .leg{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 8px;border-radius:12px;cursor:pointer;transition:background .15s ease}
+    .leg:hover,.leg.act{background:rgba(255,255,255,.38)}
+    .leg-l{display:flex;align-items:center;gap:8px;font-weight:600}
+    .dot{width:10px;height:10px;border-radius:50%;flex:none}
+
+    .m-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.35)}
+    .m-row:last-child{border-bottom:0}
+    .b-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+    .b-grp{padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);cursor:pointer;transition:background .15s ease,border-color .15s ease}
+    .b-grp:hover,.b-grp.sel{background:rgba(255,255,255,.38);border-color:var(--glb)}
+    .b-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:6px}
+    .stk{height:12px;border-radius:999px;background:rgba(255,255,255,.25);border:1px solid var(--glb);overflow:hidden;display:flex}
+    .stk i{display:block;height:100%;transition:width .3s ease}
+    .bar{height:10px;background:rgba(255,255,255,.28);border:1px solid var(--glb);box-shadow:inset 0 1px 2px rgba(79,86,158,.14);border-radius:999px;overflow:hidden;margin-top:10px}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.58));border-radius:999px;box-shadow:0 0 10px rgba(255,255,255,.55);transition:width .35s ease}
+
+    /* Controls & Forms */
+    .ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+    .fl{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}
+    .fl button,.fl select{flex:none}
+    .ch button,.fl button{border:1px solid var(--glb);background:var(--gl);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);box-shadow:var(--glr),0 4px 10px rgba(79,86,158,.08);color:var(--tx);border-radius:999px;padding:7px 14px;font:600 13px/1.2 inherit;cursor:pointer;transition:all .16s ease}
+    .ch button:hover,.fl button:hover{background:var(--gls);transform:translateY(-1px)}
+    .ch .on,.fl .on{background:var(--acp);color:#fff;border-color:rgba(255,255,255,.65)}
+    .iw{position:relative;display:flex;align-items:center}
+    input,select,textarea{width:100%;padding:11px 14px;border:1px solid var(--glb);border-radius:16px;background:var(--glf);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);box-shadow:var(--glr),0 4px 12px rgba(79,86,158,.06);color:var(--tx);font:500 14.5px/1.35 inherit;margin:5px 0;transition:border-color .16s ease,background .16s ease}
+    .iw input{padding-right:44px}
+    .eye{position:absolute;right:10px;border:0;background:transparent;color:var(--mu);font-size:16px;cursor:pointer;padding:4px 6px;border-radius:10px}
+    .eye:hover{color:var(--tx);background:rgba(255,255,255,.35)}
+    input:focus,select:focus,textarea:focus{outline:none;background:var(--gls);border-color:rgba(255,255,255,.95)}
+    label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);display:block;margin-top:12px;margin-bottom:2px}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .b1,.b2{border:1px solid var(--glb);border-radius:16px;padding:13px 16px;font:700 15px/1.2 inherit;cursor:pointer;backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);transition:transform .15s ease,background .15s ease}
+    .b1:active,.b2:active{transform:scale(.98)}
+    .b1{background:var(--acp);color:#fff;box-shadow:var(--glr),0 8px 20px rgba(79,86,158,.25)}
+    .b2{background:var(--gl);color:var(--tx);box-shadow:var(--glr),0 4px 12px rgba(79,86,158,.1)}
+
+    #sh{position:fixed;inset:0;background:rgba(24,29,61,.36);backdrop-filter:blur(8px);display:none;align-items:flex-end;z-index:30}
+    #sh .bx{width:100%;max-width:720px;margin:0 auto;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;border-bottom:0;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
+    .handle{width:42px;height:5px;border-radius:999px;background:var(--glb);margin:0 auto 14px}
+    .hid{display:none}
+    .e{color:var(--mu);text-align:center;padding:28px 16px;border:1px dashed var(--glb);border-radius:22px;font-size:14px;font-weight:500}
+    #tt{position:fixed;left:50%;top:72px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;z-index:60;display:none;font-size:13.5px;font-weight:700;white-space:nowrap}
+
+    .lg-wrap{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+    .lg{width:100%;max-width:400px;padding:28px 24px;border-radius:28px}
+    .lg-badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;background:var(--glf);border:1px solid var(--glb);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+    .lg-err{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--redb);border:1px solid rgba(217,56,90,.35);color:var(--red);font-size:12.5px;font-weight:700;display:none}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;margin-top:10px;font-weight:600}
+    .elink{color:var(--tx);font-weight:700;font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+    summary{margin:14px 0 6px;font-weight:700;font-size:13.5px;cursor:pointer}
+    .act-box{margin-top:14px;padding:12px;background:var(--glf);border:1px solid var(--glb);box-shadow:var(--glr);border-radius:16px;font-size:12.5px;line-height:1.55;color:var(--mu)}
+
+    @media(min-width:640px){
+      main{padding:24px 24px calc(110px + env(safe-area-inset-bottom))}
+      #sh{align-items:center;padding:20px}
+      #sh .bx{border-radius:26px;border-bottom:1px solid var(--glb);max-height:86vh}
+      .handle{display:none}
     }
   </style>
 </head>
 <body>
-  <!-- Liquid Glass Splash Screen -->
   <div id="splash" aria-hidden="true">
-    <div class="splash-card">
-      <div class="splash-emblem">🛡️</div>
-      <h1 class="splash-title">Work Tracker</h1>
-      <p class="splash-sub">Regulatory &amp; Technical Compliance</p>
+    <div class="splash-card gls">
+      <div class="splash-em">🛡️</div>
+      <h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-.025em">Work Tracker</h1>
+      <p style="margin:5px 0 20px;font-size:13px;font-weight:600;color:var(--mu)">Regulatory &amp; Technical Compliance</p>
       <div class="splash-track"><div class="splash-fill"></div></div>
-      <div class="splash-status" id="splash_msg">Loading workspace...</div>
+      <div id="splash_msg" style="margin-top:10px;font-size:12px;font-weight:600;color:var(--mu)">Loading workspace...</div>
     </div>
   </div>
 
   <div id="app"></div>
-  <div id="sh" onclick="if(event.target===this)closeS()">
-    <div class="bx" id="bx"></div>
-  </div>
-  <div id="tt"></div>
+  <div id="sh" onclick="if(event.target===this)closeS()"><div class="bx gls" id="bx"></div></div>
+  <div id="tt" class="gls"></div>
 
   <script>
     // ====== SUPABASE CONFIGURATION (Project Settings > API) ======
@@ -1316,65 +214,39 @@
     // =============================================================
 
     const sb = supabase.createClient(SB_URL, SB_KEY);
-
     const ST = {
-      belum: ['Not started', 'var(--gry)', 'var(--gry-bg)'],
-      dikerjakan: ['In progress', 'var(--blu)', 'var(--blu-bg)'],
-      menunggu: ['Waiting', 'var(--amb)', 'var(--amb-bg)'],
-      ditahan: ['On hold', 'var(--pur)', 'var(--pur-bg)'],
-      selesai: ['Done', 'var(--grn)', 'var(--grn-bg)']
+      belum: ['Not started', 'var(--gry)', 'var(--gryb)'],
+      dikerjakan: ['In progress', 'var(--blu)', 'var(--blub)'],
+      menunggu: ['Waiting', 'var(--amb)', 'var(--ambb)'],
+      ditahan: ['On hold', 'var(--pur)', 'var(--purb)'],
+      selesai: ['Done', 'var(--grn)', 'var(--grnb)']
     };
-
     const HL = {
-      aman: ['Healthy', 'var(--grn)', 'var(--grn-bg)'],
-      berisiko: ['At risk', 'var(--red)', 'var(--red-bg)'],
-      ditahan: ['On hold', 'var(--pur)', 'var(--pur-bg)'],
-      selesai: ['Completed', 'var(--gry)', 'var(--gry-bg)'],
-      batal: ['Cancelled', 'var(--gry)', 'var(--gry-bg)']
+      aman: ['Healthy', 'var(--grn)', 'var(--grnb)'],
+      berisiko: ['At risk', 'var(--red)', 'var(--redb)'],
+      ditahan: ['On hold', 'var(--pur)', 'var(--purb)'],
+      selesai: ['Completed', 'var(--gry)', 'var(--gryb)'],
+      batal: ['Cancelled', 'var(--gry)', 'var(--gryb)']
     };
-
-    const PR = [
-      ['rendah', 'Low'],
-      ['sedang', 'Medium'],
-      ['tinggi', 'High'],
-      ['kritis', 'Critical']
-    ];
-
-    const TH = [
-      ['perencanaan', 'Planning'],
-      ['berjalan', 'Active'],
-      ['ditahan', 'On hold'],
-      ['selesai', 'Completed'],
-      ['batal', 'Cancelled']
-    ];
-
+    const PR = [['rendah', 'Low'], ['sedang', 'Medium'], ['tinggi', 'High'], ['kritis', 'Critical']];
+    const TH = [['perencanaan', 'Planning'], ['berjalan', 'Active'], ['ditahan', 'On hold'], ['selesai', 'Completed'], ['batal', 'Cancelled']];
     const WAIT = ['Brand', 'Management', 'Vendor / Co-packer', 'Authorities (BPOM, etc.)', 'Internal Team', 'Finance', 'Other'];
     const ALS = ['My workload', 'Waiting on others', 'Priority shift', 'Other'];
 
-    // Menu order: Dashboard first, then My Work, Tasks, Projects
     let me, mem = [], brands = [], prj = [], tasks = [], tab = 'dash', F = {}, X = {}, T = null, timer;
     let DF = { period: 'all', brand: '', pic: '', status: '' };
-    let drawerOpen = false;
-    let deferredInstallPrompt = null;
-    let splashDismissed = false;
+    let drawerOpen = false, installPrompt = null, splashDone = false;
 
     const $ = s => document.querySelector(s);
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[c]));
-
-    const fmt = d => d
-      ? new Date(d + 'T00:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short' })
-      : '–';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short' }) : '–';
+    const nm = () => mem.find(m => m.id === me?.id)?.nama || me?.email?.split('@')[0] || 'User';
+    const closeS = () => { $('#sh').style.display = 'none'; };
+    const sheet = h => { $('#bx').innerHTML = `<div class="handle"></div>${h}`; $('#sh').style.display = 'flex'; };
 
     const toast = m => {
       const t = $('#tt');
-      t.textContent = m;
-      t.style.display = 'block';
+      t.textContent = m; t.style.display = 'block';
       clearTimeout(toast._t);
       toast._t = setTimeout(() => { t.style.display = 'none'; }, 2200);
     };
@@ -1384,31 +256,18 @@
       a.map(([x, l]) => `<option value="${esc(x)}"${String(x) === String(v ?? '') ? ' selected' : ''}>${esc(l)}</option>`).join('');
 
     const chips = (k, a) =>
-      `<div class="ch" id="g_${k}">${a.map(([v, l]) =>
-        `<button type="button" data-v="${esc(v)}" class="${X[k] === v ? 'on' : ''}" onclick="pick('${k}',this.dataset.v)">${esc(l)}</button>`
-      ).join('')}</div>`;
+      `<div class="ch" id="g_${k}">${a.map(([v, l]) => `<button type="button" data-v="${esc(v)}" class="${X[k] === v ? 'on' : ''}" onclick="pick('${k}',this.dataset.v)">${esc(l)}</button>`).join('')}</div>`;
 
     function pick(k, v) {
       X[k] = (k === 'wait' && X[k] === v) ? '' : v;
       document.querySelectorAll('#g_' + k + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === X[k]));
     }
 
-    const sheet = h => {
-      $('#bx').innerHTML = `<div class="sheet-handle"></div>` + h;
-      $('#sh').style.display = 'flex';
-    };
-
-    const closeS = () => { $('#sh').style.display = 'none'; };
-    const nm = () => mem.find(m => m.id === me?.id)?.nama || me?.email?.split('@')[0] || 'User';
-
     function hideSplash(msg) {
-      if (splashDismissed) return;
-      splashDismissed = true;
+      if (splashDone) return;
+      splashDone = true;
       if (msg && $('#splash_msg')) $('#splash_msg').textContent = msg;
-      setTimeout(() => {
-        const sp = $('#splash');
-        if (sp) sp.classList.add('hide');
-      }, 260);
+      setTimeout(() => $('#splash')?.classList.add('hide'), 260);
     }
 
     async function signOutApp() {
@@ -1420,161 +279,87 @@
       location.reload();
     }
 
-    // ---------- Chrome PWA Install Support ----------
-    window.addEventListener('beforeinstallprompt', e => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      if (me) render();
-    });
-
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      toast('Work Tracker installed ✓');
-      if (me) render();
-    });
+    // ---------- PWA & Chrome Install ----------
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (me) render(); });
+    window.addEventListener('appinstalled', () => { installPrompt = null; toast('Work Tracker installed ✓'); if (me) render(); });
 
     async function installApp() {
-      if (!deferredInstallPrompt) {
-        return toast('Use Chrome menu ⋮ → Install app / Add to Home screen');
-      }
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
+      if (!installPrompt) return toast('Use Chrome menu ⋮ → Install app / Add to Home screen');
+      installPrompt.prompt();
+      const { outcome } = await installPrompt.userChoice;
+      installPrompt = null;
       if (outcome === 'accepted') toast('Installing Work Tracker...');
       render();
     }
 
     function setupPWA() {
       try {
-        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c6b8ff"/><stop offset="50%" stop-color="#b4c8ff"/><stop offset="100%" stop-color="#a6ddf7"/></linearGradient></defs><rect width="192" height="192" rx="44" fill="url(#g)"/><rect x="28" y="28" width="136" height="136" rx="34" fill="rgba(255,255,255,0.58)" stroke="rgba(255,255,255,0.9)" stroke-width="4"/><text x="96" y="114" font-size="64" text-anchor="middle">🛡️</text></svg>`;
-        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
-        const linkIcon = document.createElement('link');
-        linkIcon.rel = 'icon';
-        linkIcon.type = 'image/svg+xml';
-        linkIcon.href = iconUrl;
-        document.head.appendChild(linkIcon);
-
-        const manifest = {
-          name: 'Work Tracker',
-          short_name: 'Work Tracker',
-          description: 'Regulatory & Technical Compliance',
-          start_url: location.href,
-          scope: './',
-          display: 'standalone',
-          background_color: '#b4c8ff',
-          theme_color: '#b4c8ff',
-          icons: [
-            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
-          ]
-        };
-
-        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const mUrl = URL.createObjectURL(mBlob);
-        const linkMan = document.createElement('link');
-        linkMan.rel = 'manifest';
-        linkMan.href = mUrl;
-        document.head.appendChild(linkMan);
-
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c6b8ff"/><stop offset="50%" stop-color="#b4c8ff"/><stop offset="100%" stop-color="#a6ddf7"/></linearGradient></defs><rect width="192" height="192" rx="44" fill="url(#g)"/><rect x="28" y="28" width="136" height="136" rx="34" fill="rgba(255,255,255,0.58)" stroke="rgba(255,255,255,0.9)" stroke-width="4"/><text x="96" y="114" font-size="64" text-anchor="middle">🛡️</text></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        const addMeta = (tag, attrs) => { const el = document.createElement(tag); Object.assign(el, attrs); document.head.appendChild(el); };
+        addMeta('link', { rel: 'icon', type: 'image/svg+xml', href: iconUrl });
+        const man = { name: 'Work Tracker', short_name: 'Work Tracker', description: 'Regulatory & Technical Compliance', start_url: location.href, scope: './', display: 'standalone', background_color: '#b4c8ff', theme_color: '#b4c8ff', icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' }, { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }] };
+        addMeta('link', { rel: 'manifest', href: URL.createObjectURL(new Blob([JSON.stringify(man)], { type: 'application/manifest+json' })) });
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-          const swCode = `
-            const CACHE = 'work-tracker-glass-v1';
-            self.addEventListener('install', e => {
-              self.skipWaiting();
-              e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']).catch(() => {})));
-            });
-            self.addEventListener('activate', e => {
-              e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
-              self.clients.claim();
-            });
-            self.addEventListener('fetch', e => {
-              if (e.request.method !== 'GET') return;
-              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
+          const sw = `const C='wt-glass-v1';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./']).catch(()=>{})))});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim()});self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});`;
+          navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
         }
       } catch (_) {}
     }
 
-    // ---------- Auth & Data Loading ----------
+    // ---------- Auth & Realtime ----------
     async function init() {
       setupPWA();
-      const safetyTimer = setTimeout(() => hideSplash('Ready'), 2400);
+      const guard = setTimeout(() => hideSplash('Ready'), 2400);
       try {
         const { data: { session } } = await sb.auth.getSession();
-        if (session) {
-          await start(session.user);
-        } else {
-          loginUI();
-        }
+        session ? await start(session.user) : loginUI();
       } finally {
-        clearTimeout(safetyTimer);
+        clearTimeout(guard);
         hideSplash('Ready');
       }
     }
 
     function togglePw() {
-      const inp = $('#pw');
-      const btn = $('#eye_btn');
-      if (!inp) return;
-      const isHidden = inp.type === 'password';
-      inp.type = isHidden ? 'text' : 'password';
-      if (btn) btn.textContent = isHidden ? '🙈' : '👁️';
+      const i = $('#pw'), b = $('#eye_btn');
+      if (!i) return;
+      const show = i.type === 'password';
+      i.type = show ? 'text' : 'password';
+      if (b) b.textContent = show ? '🙈' : '👁️';
     }
 
     function loginUI() {
       $('#app').innerHTML = `
-        <div class="login-stage">
-          <div class="lg">
-            <div class="lg-badge"><span class="glass-orb"></span>Regulatory &amp; Technical Compliance</div>
-            <h2>Work Tracker</h2>
-            <p class="sub">Sign in to monitor compliance tasks, project health, and team bottlenecks.</p>
-            <label for="em">Work email</label>
-            <input id="em" type="email" placeholder="name@company.com" autocapitalize="off" autocomplete="email" onkeydown="if(event.key==='Enter')login()">
-            <label for="pw">Password</label>
-            <div class="input-wrap">
-              <input id="pw" type="password" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
-              <button type="button" id="eye_btn" class="eye-btn" aria-label="Toggle password visibility" onclick="togglePw()">👁️</button>
-            </div>
-            <p id="er" class="lg-err"></p>
-            <button id="login_btn" class="b1" style="width:100%;margin-top:16px" onclick="login()">Sign in</button>
+        <div class="lg-wrap"><div class="lg gls">
+          <div class="lg-badge"><span class="orb"></span>Regulatory &amp; Technical Compliance</div>
+          <h2 style="margin:0 0 5px;font-size:24px">Work Tracker</h2>
+          <p style="margin:0 0 18px;color:var(--mu);font-size:13.5px">Sign in to monitor compliance tasks, project health, and team bottlenecks.</p>
+          <label for="em">Work email</label>
+          <input id="em" type="email" placeholder="name@company.com" autocapitalize="off" autocomplete="email" onkeydown="if(event.key==='Enter')login()">
+          <label for="pw">Password</label>
+          <div class="iw">
+            <input id="pw" type="password" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+            <button type="button" id="eye_btn" class="eye" aria-label="Toggle password visibility" onclick="togglePw()">👁️</button>
           </div>
-        </div>`;
+          <p id="er" class="lg-err"></p>
+          <button id="login_btn" class="b1" style="width:100%;margin-top:16px" onclick="login()">Sign in</button>
+        </div></div>`;
     }
 
     async function login() {
-      const em = $('#em')?.value.trim() || '';
-      const pw = $('#pw')?.value || '';
-      const er = $('#er');
-      const btn = $('#login_btn');
+      const em = $('#em')?.value.trim() || '', pw = $('#pw')?.value || '', er = $('#er'), btn = $('#login_btn');
       if (er) { er.style.display = 'none'; er.textContent = ''; }
-      if (!em || !pw) {
-        if (er) { er.textContent = 'Please enter both work email and password.'; er.style.display = 'block'; }
-        return;
-      }
+      if (!em || !pw) { if (er) { er.textContent = 'Please enter both work email and password.'; er.style.display = 'block'; } return; }
       if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
       const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
       if (btn) { btn.disabled = false; btn.textContent = 'Sign in'; }
-      if (error) {
-        if (er) { er.textContent = 'Invalid email or password.'; er.style.display = 'block'; }
-        return;
-      }
+      if (error) { if (er) { er.textContent = 'Invalid email or password.'; er.style.display = 'block'; } return; }
       init();
     }
 
     async function start(u) {
-      me = u;
-      await load();
-      sb.channel('rt')
-        .on('postgres_changes', { event: '*', schema: 'public' }, () => {
-          clearTimeout(timer);
-          timer = setTimeout(load, 400);
-        })
-        .subscribe();
+      me = u; await load();
+      sb.channel('rt').on('postgres_changes', { event: '*', schema: 'public' }, () => { clearTimeout(timer); timer = setTimeout(load, 400); }).subscribe();
     }
 
     async function load() {
@@ -1585,107 +370,26 @@
         sb.from('tasks_view').select('*').order('tenggat', { nullsFirst: false })
       ]);
       if (a.error || d.error) return toast('Failed to load: ' + (a.error || d.error).message);
-      mem = a.data || [];
-      brands = b.data || [];
-      prj = c.data || [];
-      tasks = d.data || [];
+      mem = a.data || []; brands = b.data || []; prj = c.data || []; tasks = d.data || [];
       render();
     }
 
-    // ---------- Left Sidebar & Main Views ----------
+    // ---------- Shell & Views ----------
     function toggleDrawer(force) {
       drawerOpen = typeof force === 'boolean' ? force : !drawerOpen;
-      const sbEl = $('#left_sb');
-      const bdEl = $('#drawer_bd');
-      if (sbEl) sbEl.classList.toggle('open', drawerOpen);
-      if (bdEl) bdEl.classList.toggle('open', drawerOpen);
-    }
-
-    function render() {
-      const titles = {
-        dash: 'Dashboard',
-        hari: 'My Work',
-        tugas: 'Tasks',
-        proyek: 'Projects'
-      };
-
-      const openAll = tasks.filter(t => t.status !== 'selesai');
-      const myAttentionCount = openAll.filter(t => t.pic_id === me?.id && (t.terlambat || t.minggu_ini || t.perlu_follow_up)).length;
-      const actPrjCount = prj.filter(p => !['selesai', 'batal'].includes(p.tahap)).length;
-
-      const navItems = [
-        ['dash', '📊', 'Dashboard', actPrjCount],
-        ['hari', '✨', 'My Work', myAttentionCount],
-        ['tugas', '✅', 'Tasks', openAll.length],
-        ['proyek', '📁', 'Projects', prj.length]
-      ];
-
-      const view = {
-        dash: vDash,
-        hari: vMyWork,
-        tugas: vTasks,
-        proyek: vProjects
-      }[tab]();
-
-      $('#app').innerHTML = `
-        <div class="drawer-backdrop ${drawerOpen ? 'open' : ''}" id="drawer_bd" onclick="toggleDrawer(false)"></div>
-        <div class="shell">
-          <aside class="sidebar ${drawerOpen ? 'open' : ''}" id="left_sb" aria-label="Main navigation">
-            <div>
-              <div class="sb-brand">
-                <div class="sb-icon">🛡️</div>
-                <div class="sb-brand-text">
-                  <b>Work Tracker</b>
-                  <small>Regulatory &amp; Technical Compliance</small>
-                </div>
-              </div>
-              <nav class="sb-nav" aria-label="Workspace sections">
-                ${navItems.map(([k, ic, lb, cnt]) => `
-                  <button type="button" class="sb-item ${tab === k ? 'on' : ''}" onclick="go('${k}');toggleDrawer(false)">
-                    <span class="sb-item-left"><span class="sb-item-icon">${ic}</span><span>${esc(lb)}</span></span>
-                    <span class="sb-badge">${cnt}</span>
-                  </button>
-                `).join('')}
-              </nav>
-            </div>
-            <div class="sb-footer">
-              <div class="sb-user">
-                <b>${esc(nm())}</b>
-                <span>${esc(me?.email || '')}</span>
-              </div>
-              ${deferredInstallPrompt ? `<button type="button" class="pill-btn primary" onclick="installApp()">⬇ Install App</button>` : ''}
-              <button type="button" class="pill-btn" onclick="signOutApp()">Sign out</button>
-            </div>
-          </aside>
-
-          <div class="content-col">
-            <header>
-              <div class="hdr-left">
-                <button type="button" class="menu-toggle-btn" aria-label="Open menu" onclick="toggleDrawer()">☰</button>
-                <span class="glass-orb"></span>
-                <b>${esc(titles[tab])}</b>
-              </div>
-              <div class="hdr-actions">
-                ${deferredInstallPrompt ? `<button type="button" class="pill-btn primary" onclick="installApp()">Install</button>` : ''}
-                <button type="button" class="pill-btn" onclick="signOutApp()">Sign out</button>
-              </div>
-            </header>
-            <main>${view}</main>
-          </div>
-        </div>
-        ${tab !== 'dash' ? `<button type="button" class="fab" aria-label="Create new" onclick="${tab === 'proyek' ? 'formP()' : 'formT()'}">+</button>` : ''}`;
+      $('#left_sb')?.classList.toggle('open', drawerOpen);
+      $('#drawer_bd')?.classList.toggle('open', drawerOpen);
     }
 
     function go(k, f) {
       tab = k;
-      if (f !== undefined) F = f;
-      else if (k !== 'tugas') F = {};
+      if (f !== undefined) F = f; else if (k !== 'tugas') F = {};
       render();
       scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function jumpTasksFromDash(extraFilter) {
-      const next = Object.assign({}, extraFilter || {});
+    function jumpTasksFromDash(extra = {}) {
+      const next = { ...extra };
       if (DF.brand && !next.brand) next.brand = DF.brand;
       if (DF.pic && !next.pic) next.pic = DF.pic;
       if (DF.period === 'week' && !next.q) next.q = 'wk';
@@ -1693,36 +397,68 @@
       go('tugas', next);
     }
 
-    const card = t => {
-      const st = ST[t.status] || ['Not started', 'var(--gry)', 'var(--gry-bg)'];
-      const days = Number(t.hari_terlambat) || 1;
-      return `
-        <div class="c" onclick="formT(${t.id})">
-          <div class="r">
-            <b>${esc(t.judul)}</b>
-            <span class="pill" style="color:${st[1]};background:${st[2]}" onclick="event.stopPropagation();pickSt(${t.id})">${esc(st[0])}</span>
+    function render() {
+      const titles = { dash: 'Dashboard', hari: 'My Work', tugas: 'Tasks', proyek: 'Projects' };
+      const openAll = tasks.filter(t => t.status !== 'selesai');
+      const nav = [
+        ['dash', '📊', 'Dashboard', prj.filter(p => !['selesai', 'batal'].includes(p.tahap)).length],
+        ['hari', '✨', 'My Work', openAll.filter(t => t.pic_id === me?.id && (t.terlambat || t.minggu_ini || t.perlu_follow_up)).length],
+        ['tugas', '✅', 'Tasks', openAll.length],
+        ['proyek', '📁', 'Projects', prj.length]
+      ];
+      const instBtn = installPrompt ? `<button type="button" class="pbtn pri" onclick="installApp()">⬇ Install App</button>` : '';
+      const hdrInstBtn = installPrompt ? `<button type="button" class="pbtn pri" onclick="installApp()">Install</button>` : '';
+
+      $('#app').innerHTML = `
+        <div class="bd ${drawerOpen ? 'open' : ''}" id="drawer_bd" onclick="toggleDrawer(false)"></div>
+        <div class="shell">
+          <aside class="sb gls ${drawerOpen ? 'open' : ''}" id="left_sb" aria-label="Main navigation">
+            <div>
+              <div class="sb-hd">
+                <div class="sb-ic">🛡️</div>
+                <div><b style="display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15">Work Tracker</b><small style="display:block;font-size:10.5px;font-weight:600;color:var(--mu);margin-top:2px;line-height:1.25">Regulatory &amp; Technical Compliance</small></div>
+              </div>
+              <nav class="sb-nav" aria-label="Workspace sections">
+                ${nav.map(([k, ic, lb, cnt]) => `<button type="button" class="sb-btn ${tab === k ? 'on' : ''}" onclick="go('${k}');toggleDrawer(false)"><span style="display:flex;align-items:center;gap:10px"><span style="font-size:17px">${ic}</span><span>${esc(lb)}</span></span><span class="sb-badge">${cnt}</span></button>`).join('')}
+              </nav>
+            </div>
+            <div class="sb-ft">
+              <div class="sb-u"><b>${esc(nm())}</b><span>${esc(me?.email || '')}</span></div>
+              ${instBtn}
+              <button type="button" class="pbtn gl" onclick="signOutApp()">Sign out</button>
+            </div>
+          </aside>
+          <div class="col">
+            <header class="gls">
+              <div style="display:flex;align-items:center;gap:10px">
+                <button type="button" class="m-btn gl" aria-label="Open menu" onclick="toggleDrawer()">☰</button>
+                <span class="orb"></span><b>${esc(titles[tab])}</b>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">${hdrInstBtn}<button type="button" class="pbtn gl" onclick="signOutApp()">Sign out</button></div>
+            </header>
+            <main>${({ dash: vDash, hari: vMyWork, tugas: vTasks, proyek: vProjects }[tab])()}</main>
           </div>
-          <div class="m">${esc(t.brand_nama || 'General')} · ${esc(t.pic_nama || 'Unassigned')}${t.status === 'menunggu' && t.menunggu_siapa ? ' · ⏳ ' + esc(t.menunggu_siapa) : ''}</div>
-          <div class="m ${t.terlambat ? 'late' : ''}">${t.terlambat ? `${days}d overdue` : `Due ${fmt(t.tenggat)}`}${t.perlu_follow_up ? ' · 🔔 Follow up' : ''}</div>
-        </div>`;
+        </div>
+        ${tab !== 'dash' ? `<button type="button" class="fab gls" aria-label="Create new" onclick="${tab === 'proyek' ? 'formP()' : 'formT()'}">+</button>` : ''}`;
+    }
+
+    const card = t => {
+      const st = ST[t.status] || ST.belum, days = Number(t.hari_terlambat) || 1;
+      return `<div class="c gl" onclick="formT(${t.id})">
+        <div class="r"><b>${esc(t.judul)}</b><span class="pill" style="color:${st[1]};background:${st[2]}" onclick="event.stopPropagation();pickSt(${t.id})">${esc(st[0])}</span></div>
+        <div class="m">${esc(t.brand_nama || 'General')} · ${esc(t.pic_nama || 'Unassigned')}${t.status === 'menunggu' && t.menunggu_siapa ? ' · ⏳ ' + esc(t.menunggu_siapa) : ''}</div>
+        <div class="m ${t.terlambat ? 'late' : ''}">${t.terlambat ? `${days}d overdue` : `Due ${fmt(t.tenggat)}`}${t.perlu_follow_up ? ' · 🔔 Follow up' : ''}</div>
+      </div>`;
     };
 
-    const stat = (l, n, c, q, sub) =>
-      `<div class="s clickable" onclick="go('tugas',{q:'${q}'})"><b style="color:${c}">${n}</b><small>${l}</small>${sub ? `<span class="sub-note">${esc(sub)}</span>` : ''}</div>`;
+    const stat = (l, n, c, q) => `<div class="s gl clk" onclick="go('tugas',{q:'${q}'})"><b style="color:${c}">${n}</b><small>${l}</small></div>`;
 
     function vMyWork() {
       const open = tasks.filter(t => t.status !== 'selesai');
       const mine = open.filter(t => t.pic_id === me.id && (t.terlambat || t.minggu_ini || t.perlu_follow_up));
-
-      return `
-        <h2>Hi, ${esc(nm())} 👋</h2>
-        <div class="st">
-          ${stat('Overdue', open.filter(t => t.terlambat).length, 'var(--red)', 'late')}
-          ${stat('Waiting', open.filter(t => t.status === 'menunggu').length, 'var(--amb)', 'wait')}
-          ${stat('This week', open.filter(t => t.minggu_ini).length, 'var(--blu)', 'wk')}
-        </div>
-        <h3>Needs my attention</h3>
-        ${mine.length ? mine.map(card).join('') : '<p class="e">All caught up — nothing urgent on your plate right now. ☕</p>'}`;
+      return `<h2>Hi, ${esc(nm())} 👋</h2>
+        <div class="st">${stat('Overdue', open.filter(t => t.terlambat).length, 'var(--red)', 'late')}${stat('Waiting', open.filter(t => t.status === 'menunggu').length, 'var(--amb)', 'wait')}${stat('This week', open.filter(t => t.minggu_ini).length, 'var(--blu)', 'wk')}</div>
+        <h3>Needs my attention</h3>${mine.length ? mine.map(card).join('') : '<p class="e gl">All caught up — nothing urgent on your plate right now. ☕</p>'}`;
     }
 
     function vTasks() {
@@ -1737,187 +473,89 @@
 
       const QN = { late: 'Overdue', wait: 'Waiting', wk: 'This week' };
       const pn = F.project ? prj.find(p => String(p.id) === String(F.project))?.nama : '';
-      const picName = F.pic ? mem.find(m => String(m.id) === String(F.pic))?.nama : '';
+      const picN = F.pic ? mem.find(m => String(m.id) === String(F.pic))?.nama : '';
+      const tag = (cond, key, label) => cond ? `<button type="button" class="on" onclick="delete F.${key};render()">${esc(label)} ✕</button>` : '';
 
-      return `
-        <div class="fl">
-          <button type="button" class="${F.mine ? 'on' : ''}" onclick="F.mine=!F.mine;render()">Mine</button>
-          ${F.q ? `<button type="button" class="on" onclick="delete F.q;render()">${esc(QN[F.q])} ✕</button>` : ''}
-          ${F.project ? `<button type="button" class="on" onclick="delete F.project;render()">${esc(pn || 'Project')} ✕</button>` : ''}
-          ${F.pic ? `<button type="button" class="on" onclick="delete F.pic;render()">${esc(picName || 'Member')} ✕</button>` : ''}
-          <select aria-label="Filter by brand" onchange="F.brand=this.value;render()">${opt(brands.map(b => [b.id, b.nama]), F.brand, 'All brands')}</select>
-          <select aria-label="Filter by status" onchange="F.status=this.value;render()">${opt(Object.entries(ST).map(([k, v]) => [k, v[0]]), F.status, 'Open tasks')}</select>
-        </div>
-        ${list.length ? list.map(card).join('') : '<p class="e">No matching tasks found.</p>'}`;
+      return `<div class="fl">
+        <button type="button" class="${F.mine ? 'on' : ''}" onclick="F.mine=!F.mine;render()">Mine</button>
+        ${tag(F.q, 'q', QN[F.q])}${tag(F.project, 'project', pn || 'Project')}${tag(F.pic, 'pic', picN || 'Member')}
+        <select aria-label="Filter by brand" onchange="F.brand=this.value;render()">${opt(brands.map(b => [b.id, b.nama]), F.brand, 'All brands')}</select>
+        <select aria-label="Filter by status" onchange="F.status=this.value;render()">${opt(Object.entries(ST).map(([k, v]) => [k, v[0]]), F.status, 'Open tasks')}</select>
+      </div>${list.length ? list.map(card).join('') : '<p class="e gl">No matching tasks found.</p>'}`;
     }
 
     function vProjects() {
-      if (!prj.length) return '<p class="e">No projects yet. Tap + to create one.</p>';
+      if (!prj.length) return '<p class="e gl">No projects yet. Tap + to create one.</p>';
       return prj.map(p => {
-        const h = HL[p.kesehatan] || HL.aman;
-        const pc = Math.round((p.progres || 0) * 100);
-        return `
-          <div class="c" onclick="go('tugas',{project:${p.id}})">
-            <div class="r">
-              <b>${esc(p.nama)}</b>
-              <span class="pill" style="color:${h[1]};background:${h[2]}">${esc(h[0])}</span>
-            </div>
-            <div class="m">${esc(p.brand_nama || 'General')} · ${esc(p.pemilik_nama || 'Unassigned')} · Target ${fmt(p.target)}</div>
-            <div class="bar"><i style="width:${pc}%"></i></div>
-            <div class="row">
-              <span class="m" style="margin-top:0">${p.tugas_selesai}/${p.total_tugas} tasks · ${pc}%</span>
-              <span class="edit-link" onclick="event.stopPropagation();formP(${p.id})">✎ Edit</span>
-            </div>
-          </div>`;
+        const h = HL[p.kesehatan] || HL.aman, pc = Math.round((p.progres || 0) * 100);
+        return `<div class="c gl" onclick="go('tugas',{project:${p.id}})">
+          <div class="r"><b>${esc(p.nama)}</b><span class="pill" style="color:${h[1]};background:${h[2]}">${esc(h[0])}</span></div>
+          <div class="m">${esc(p.brand_nama || 'General')} · ${esc(p.pemilik_nama || 'Unassigned')} · Target ${fmt(p.target)}</div>
+          <div class="bar"><i style="width:${pc}%"></i></div>
+          <div class="row"><span class="m" style="margin-top:0">${p.tugas_selesai}/${p.total_tugas} tasks · ${pc}%</span><span class="elink" onclick="event.stopPropagation();formP(${p.id})">✎ Edit</span></div>
+        </div>`;
       }).join('');
     }
 
-    // ---------- Interactive Dashboard Helpers ----------
-    function setDF(key, val) {
-      DF[key] = val;
-      render();
+    // ---------- Dashboard ----------
+    const setDF = (k, v) => { DF[k] = v; render(); };
+    const toggleMemberFilter = id => { DF.pic = String(DF.pic) === String(id) ? '' : String(id); render(); };
+    const resetDF = () => { DF = { period: 'all', brand: '', pic: '', status: '' }; render(); };
+
+    function hoverDonut(idx, label, val, pct, total, sub) {
+      if ($('#donut_main_txt')) $('#donut_main_txt').textContent = idx >= 0 ? String(val) : String(total);
+      if ($('#donut_sub_txt')) $('#donut_sub_txt').textContent = idx >= 0 ? `${label} (${pct}%)` : sub;
+      document.querySelectorAll('.donut-seg').forEach((el, i) => el.classList.toggle('act', i === idx));
+      document.querySelectorAll('.leg').forEach((el, i) => el.classList.toggle('act', i === idx));
     }
 
-    function toggleMemberFilter(picId) {
-      DF.pic = String(DF.pic) === String(picId) ? '' : String(picId);
-      render();
+    function renderDonut(segs, title, sub) {
+      const total = segs.reduce((a, s) => a + s.value, 0), r = 52, cx = 78, cy = 78, circ = 2 * Math.PI * r;
+      let off = 0;
+      const nz = segs.filter(s => s.value > 0);
+      const circles = nz.length ? nz.map((s, i) => {
+        const len = (s.value / total) * circ, pct = Math.round((s.value / total) * 100);
+        const el = `<circle class="donut-seg" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" onmouseenter="hoverDonut(${i},'${esc(s.label)}',${s.value},${pct},${total},'${esc(sub)}')" onmouseleave="hoverDonut(-1,'',0,0,${total},'${esc(sub)}')" onclick="${s.onClick || ''}"></circle>`;
+        off += len; return el;
+      }).join('') : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="18"></circle>`;
+
+      const leg = segs.map(s => {
+        const pct = total ? Math.round((s.value / total) * 100) : 0, idx = s.value > 0 ? nz.findIndex(x => x.label === s.label) : -1;
+        return `<div class="leg" onclick="${s.onClick || ''}" onmouseenter="hoverDonut(${idx},'${esc(s.label)}',${s.value},${pct},${total},'${esc(sub)}')" onmouseleave="hoverDonut(-1,'',0,0,${total},'${esc(sub)}')"><span class="leg-l"><span class="dot" style="background:${s.color}"></span>${esc(s.label)}</span><span><b>${s.value}</b> <span class="ss">(${pct}%)</span></span></div>`;
+      }).join('');
+
+      return `<div class="donut-w">
+        <svg class="donut-svg" viewBox="0 0 156 156" role="img" aria-label="${esc(title)}">${circles}
+          <text id="donut_main_txt" x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--tx)" font-size="22" font-weight="800">${total}</text>
+          <text id="donut_sub_txt" x="${cx}" y="${cy + 15}" text-anchor="middle" fill="var(--mus)" font-size="10.5" font-weight="600">${esc(sub)}</text>
+        </svg><div class="donut-leg">${leg}</div>
+      </div>`;
     }
 
-    function resetDF() {
-      DF = { period: 'all', brand: '', pic: '', status: '' };
-      render();
-    }
-
-    function hoverDonutItem(idx, label, val, pct, total, defaultMain, defaultSub) {
-      const mainEl = $('#donut_main_txt');
-      const subEl = $('#donut_sub_txt');
-      if (mainEl) mainEl.textContent = idx >= 0 ? String(val) : String(total);
-      if (subEl) subEl.textContent = idx >= 0 ? `${label} (${pct}%)` : defaultSub;
-
-      document.querySelectorAll('.donut-seg').forEach((el, i) => {
-        el.classList.toggle('active', i === idx);
-      });
-      document.querySelectorAll('.leg-row').forEach((el, i) => {
-        el.classList.toggle('active', i === idx);
-      });
-    }
-
-    function filteredDashboardData() {
-      const now = new Date();
-      const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-
+    function vDash() {
+      const mStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
       const fTasks = tasks.filter(t => {
         if (DF.brand && String(t.brand_id) !== String(DF.brand)) return false;
         if (DF.pic && String(t.pic_id) !== String(DF.pic)) return false;
         if (DF.status && t.status !== DF.status) return false;
         if (DF.period === 'week' && !t.minggu_ini) return false;
         if (DF.period === 'overdue' && !t.terlambat) return false;
-        if (DF.period === 'month') {
-          const refDate = t.tenggat ? new Date(t.tenggat + 'T00:00:00') : null;
-          if (!refDate || refDate < monthStart) return false;
-        }
+        if (DF.period === 'month') { const d = t.tenggat ? new Date(t.tenggat + 'T00:00:00') : null; if (!d || d < mStart) return false; }
         return true;
       });
+      const fPrj = prj.filter(p => (!DF.brand || String(p.brand_id) === String(DF.brand)) && (!DF.pic || String(p.pemilik_id) === String(DF.pic)));
 
-      const fPrj = prj.filter(p => {
-        if (DF.brand && String(p.brand_id) !== String(DF.brand)) return false;
-        if (DF.pic && String(p.pemilik_id) !== String(DF.pic)) return false;
-        return true;
-      });
-
-      return { fTasks, fPrj };
-    }
-
-    function renderDonut(segments, centerTitle, centerSub) {
-      const total = segments.reduce((acc, s) => acc + s.value, 0);
-      const r = 52;
-      const cx = 78;
-      const cy = 78;
-      const circ = 2 * Math.PI * r;
-
-      let offset = 0;
-      const nonZero = segments.filter(s => s.value > 0);
-      const circles = nonZero.length
-        ? nonZero.map((s, i) => {
-            const frac = s.value / total;
-            const len = frac * circ;
-            const pct = total ? Math.round((s.value / total) * 100) : 0;
-            const el = `<circle class="donut-seg" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="18"
-              stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"
-              transform="rotate(-90 ${cx} ${cy})"
-              onmouseenter="hoverDonutItem(${i},'${esc(s.label)}',${s.value},${pct},${total},'${esc(centerTitle)}','${esc(centerSub)}')"
-              onmouseleave="hoverDonutItem(-1,'',0,0,${total},'${esc(centerTitle)}','${esc(centerSub)}')"
-              onclick="${s.onClick || ''}"></circle>`;
-            offset += len;
-            return el;
-          }).join('')
-        : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="18"></circle>`;
-
-      const legendHtml = segments.map(s => {
-        const pct = total ? Math.round((s.value / total) * 100) : 0;
-        const activeIdx = s.value > 0 ? nonZero.findIndex(x => x.label === s.label) : -1;
-        return `
-          <div class="leg-row" onclick="${s.onClick || ''}"
-            onmouseenter="hoverDonutItem(${activeIdx},'${esc(s.label)}',${s.value},${pct},${total},'${esc(centerTitle)}','${esc(centerSub)}')"
-            onmouseleave="hoverDonutItem(-1,'',0,0,${total},'${esc(centerTitle)}','${esc(centerSub)}')">
-            <span class="leg-left"><span class="leg-dot" style="background:${s.color}"></span>${esc(s.label)}</span>
-            <span><b>${s.value}</b> <span class="sec-sub">(${pct}%)</span></span>
-          </div>`;
-      }).join('');
-
-      return `
-        <div class="donut-wrap">
-          <svg class="donut-svg" viewBox="0 0 156 156" role="img" aria-label="${esc(centerTitle)}">
-            ${circles}
-            <text id="donut_main_txt" x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--tx-hex)" font-size="22" font-weight="800">${total}</text>
-            <text id="donut_sub_txt" x="${cx}" y="${cy + 15}" text-anchor="middle" fill="var(--mu-svg)" font-size="10.5" font-weight="600">${esc(centerSub)}</text>
-          </svg>
-          <div class="donut-legend">${legendHtml}</div>
-        </div>`;
-    }
-
-    function vDash() {
-      const { fTasks, fPrj } = filteredDashboardData();
-      const open = fTasks.filter(t => t.status !== 'selesai');
-      const done = fTasks.filter(t => t.status === 'selesai');
-      const waiting = open.filter(t => t.status === 'menunggu');
-      const overdue = open.filter(t => t.terlambat);
+      const open = fTasks.filter(t => t.status !== 'selesai'), done = fTasks.filter(t => t.status === 'selesai');
+      const waiting = open.filter(t => t.status === 'menunggu'), overdue = open.filter(t => t.terlambat);
       const actPrj = fPrj.filter(p => !['selesai', 'batal'].includes(p.tahap));
+      const risky = actPrj.filter(p => p.kesehatan === 'berisiko');
 
-      const ownOverdue = overdue.filter(t => t.pic_id === me?.id).length;
-      const waitOverdue = overdue.filter(t => t.status === 'menunggu').length;
-      const overdueSub = overdue.length ? `${ownOverdue} mine · ${waitOverdue} waiting` : 'On schedule';
+      const kpi = (n, l, c, ex, sub) => `<div class="s gl clk" onclick='jumpTasksFromDash(${JSON.stringify(ex)})'><b style="color:${c || 'inherit'}">${n}</b><small>${l}</small>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</div>`;
+      const rows = (arr, fn) => arr.map(([k, l, col]) => `<div class="m-row"><span style="display:flex;align-items:center;gap:7px"><span class="dot" style="background:${col}"></span>${esc(l)}</span><b>${fn(k)}</b></div>`).join('');
 
-      const kpiBox = (n, l, c, extra, sub) =>
-        `<div class="s clickable" onclick="jumpTasksFromDash(${JSON.stringify(extra)})"><b style="color:${c || 'inherit'}">${n}</b><small>${l}</small>${sub ? `<span class="sub-note">${esc(sub)}</span>` : ''}</div>`;
-
-      const stageList = [
-        ['perencanaan', 'Planning', '#60a5fa'],
-        ['berjalan', 'In Progress', '#5b6cf9'],
-        ['ditahan', 'On Hold', '#c084fc'],
-        ['selesai', 'Completed', '#4ade80'],
-        ['batal', 'Cancelled', '#94a3b8']
-      ].map(([k, l, col]) => ({
-        key: k,
-        label: l,
-        color: col,
-        value: fPrj.filter(p => p.tahap === k).length
-      }));
-
-      const healthList = [
-        ['aman', 'Healthy', '#4ade80'],
-        ['berisiko', 'At Risk', '#ff7676'],
-        ['ditahan', 'On Hold', '#c084fc'],
-        ['selesai', 'Completed', '#94a3b8'],
-        ['batal', 'Cancelled', '#64748b']
-      ].map(([k, l, col]) => ({
-        key: k,
-        label: l,
-        color: col,
-        value: fPrj.filter(p => p.kesehatan === k).length
-      }));
-
-      const donutSegments = [
+      const stages = [['perencanaan', 'Planning', '#60a5fa'], ['berjalan', 'In Progress', '#5b6cf9'], ['ditahan', 'On Hold', '#c084fc'], ['selesai', 'Completed', '#4ade80'], ['batal', 'Cancelled', '#94a3b8']];
+      const healths = [['aman', 'Healthy', '#4ade80'], ['berisiko', 'At Risk', '#ff7676'], ['ditahan', 'On Hold', '#c084fc'], ['selesai', 'Completed', '#94a3b8'], ['batal', 'Cancelled', '#64748b']];
+      const donutSegs = [
         { label: 'Not Started', value: fTasks.filter(t => t.status === 'belum').length, color: '#94a3b8', onClick: "jumpTasksFromDash({status:'belum'})" },
         { label: 'In Progress', value: fTasks.filter(t => t.status === 'dikerjakan').length, color: '#60a5fa', onClick: "jumpTasksFromDash({status:'dikerjakan'})" },
         { label: 'Waiting', value: waiting.length, color: '#fbbf24', onClick: "jumpTasksFromDash({q:'wait'})" },
@@ -1925,194 +563,87 @@
         { label: 'Done', value: done.length, color: '#4ade80', onClick: "jumpTasksFromDash({status:'selesai'})" }
       ];
 
-      const wl = mem.filter(m => m.aktif).map(m => {
-        const mOpen = open.filter(t => t.pic_id === m.id).length;
-        const mDone = done.filter(t => t.pic_id === m.id).length;
-        const mLate = overdue.filter(t => t.pic_id === m.id).length;
-        return { id: m.id, n: m.nama, open: mOpen, done: mDone, late: mLate, total: mOpen + mDone };
-      });
-      const maxMember = Math.max(1, ...wl.map(w => w.total));
-
+      const wl = mem.filter(m => m.aktif).map(m => ({ id: m.id, n: m.nama, open: open.filter(t => t.pic_id === m.id).length, done: done.filter(t => t.pic_id === m.id).length, late: overdue.filter(t => t.pic_id === m.id).length }));
+      const maxM = Math.max(1, ...wl.map(w => w.open + w.done));
       const bl = brands.map(b => {
-        const bOpen = open.filter(t => t.brand_id === b.id).length;
-        const bDone = done.filter(t => t.brand_id === b.id).length;
-        const bLate = overdue.filter(t => t.brand_id === b.id).length;
-        const bWait = waiting.filter(t => t.brand_id === b.id).length;
-        const bTot = bOpen + bDone;
-        const pct = bTot ? Math.round((bDone / bTot) * 100) : 0;
-        return { id: b.id, n: b.nama, open: bOpen, done: bDone, late: bLate, wait: bWait, pct };
+        const bOpen = open.filter(t => t.brand_id === b.id).length, bDone = done.filter(t => t.brand_id === b.id).length;
+        const bLate = overdue.filter(t => t.brand_id === b.id).length, bWait = waiting.filter(t => t.brand_id === b.id).length, tot = bOpen + bDone;
+        return { id: b.id, n: b.nama, open: bOpen, done: bDone, late: bLate, wait: bWait, pct: tot ? Math.round((bDone / tot) * 100) : 0 };
       }).filter(b => b.open + b.done > 0);
 
-      const risky = actPrj.filter(p => p.kesehatan === 'berisiko');
-
-      const periodLabels = { week: 'This Week', month: 'This Month', overdue: 'Overdue Only' };
-      const selectedBrandName = DF.brand ? brands.find(b => String(b.id) === String(DF.brand))?.nama : '';
-      const selectedPicName = DF.pic ? mem.find(m => String(m.id) === String(DF.pic))?.nama : '';
-      const selectedStatusLabel = DF.status ? ST[DF.status]?.[0] : '';
-
-      const activeChips = [
-        DF.period !== 'all' ? ['Period: ' + (periodLabels[DF.period] || DF.period), "setDF('period','all')"] : null,
-        DF.brand ? ['Brand: ' + (selectedBrandName || DF.brand), "setDF('brand','')"] : null,
-        DF.pic ? ['Member: ' + (selectedPicName || DF.pic), "setDF('pic','')"] : null,
-        DF.status ? ['Status: ' + (selectedStatusLabel || DF.status), "setDF('status','')"] : null
+      const pLbl = { week: 'This Week', month: 'This Month', overdue: 'Overdue Only' };
+      const chipsBar = [
+        DF.period !== 'all' ? ['Period: ' + (pLbl[DF.period] || DF.period), "setDF('period','all')"] : null,
+        DF.brand ? ['Brand: ' + (brands.find(b => String(b.id) === String(DF.brand))?.nama || DF.brand), "setDF('brand','')"] : null,
+        DF.pic ? ['Member: ' + (mem.find(m => String(m.id) === String(DF.pic))?.nama || DF.pic), "setDF('pic','')"] : null,
+        DF.status ? ['Status: ' + (ST[DF.status]?.[0] || DF.status), "setDF('status','')"] : null
       ].filter(Boolean);
 
-      return `
-        <h2>Compliance Dashboard</h2>
+      return `<h2>Compliance Dashboard</h2>
+        <div class="df gl">
+          <div><label for="df_p">Reporting Period</label><select id="df_p" onchange="setDF('period',this.value)">${opt([['all', 'All Time'], ['week', 'This Week'], ['month', 'This Month'], ['overdue', 'Overdue Only']], DF.period)}</select></div>
+          <div><label for="df_b">Brand</label><select id="df_b" onchange="setDF('brand',this.value)">${opt(brands.map(b => [b.id, b.nama]), DF.brand, 'All brands')}</select></div>
+          <div><label for="df_m">Team Member</label><select id="df_m" onchange="setDF('pic',this.value)">${opt(mem.filter(m => m.aktif).map(m => [m.id, m.nama]), DF.pic, 'All members')}</select></div>
+          <div><label for="df_s">Status</label><select id="df_s" onchange="setDF('status',this.value)">${opt(Object.entries(ST).map(([k, v]) => [k, v[0]]), DF.status, 'All statuses')}</select></div>
+          <div><button type="button" class="b2" style="padding:9px 12px;font-size:12.5px;border-radius:14px;width:100%" onclick="resetDF()">Reset</button></div>
+        </div>
+        ${chipsBar.length ? `<div class="df-bar">${chipsBar.map(([txt, act]) => `<button type="button" class="df-ch" onclick="${act}">${esc(txt)} ✕</button>`).join('')}</div>` : ''}
 
-        <div class="dash-filters">
-          <div class="f-item">
-            <label for="df_p">Reporting Period</label>
-            <select id="df_p" onchange="setDF('period',this.value)">
-              ${opt([['all', 'All Time'], ['week', 'This Week'], ['month', 'This Month'], ['overdue', 'Overdue Only']], DF.period)}
-            </select>
-          </div>
-          <div class="f-item">
-            <label for="df_b">Brand</label>
-            <select id="df_b" onchange="setDF('brand',this.value)">
-              ${opt(brands.map(b => [b.id, b.nama]), DF.brand, 'All brands')}
-            </select>
-          </div>
-          <div class="f-item">
-            <label for="df_m">Team Member</label>
-            <select id="df_m" onchange="setDF('pic',this.value)">
-              ${opt(mem.filter(m => m.aktif).map(m => [m.id, m.nama]), DF.pic, 'All members')}
-            </select>
-          </div>
-          <div class="f-item">
-            <label for="df_s">Status</label>
-            <select id="df_s" onchange="setDF('status',this.value)">
-              ${opt(Object.entries(ST).map(([k, v]) => [k, v[0]]), DF.status, 'All statuses')}
-            </select>
-          </div>
-          <div class="f-item">
-            <button type="button" class="b2 reset-btn" onclick="resetDF()">Reset</button>
-          </div>
+        <div class="st k5">
+          <div class="s gl clk" onclick="go('proyek')"><b style="color:var(--ac)">${actPrj.length}</b><small>Active Projects</small><span class="sub">${fPrj.length} total</span></div>
+          ${kpi(waiting.length, 'Waiting', 'var(--amb)', { q: 'wait' }, 'External / PIC')}
+          ${kpi(open.length, 'Open Tasks', 'inherit', {}, `${done.length} completed`)}
+          ${kpi(overdue.length, 'Overdue', 'var(--red)', { q: 'late' }, overdue.length ? `${overdue.filter(t => t.pic_id === me?.id).length} mine · ${overdue.filter(t => t.status === 'menunggu').length} waiting` : 'On schedule')}
+          ${kpi(done.length, 'Completed', 'var(--grn)', { status: 'selesai' }, `${fTasks.length ? Math.round((done.length / fTasks.length) * 100) : 0}% rate`)}
         </div>
 
-        ${activeChips.length ? `<div class="active-df-bar">${activeChips.map(([txt, act]) =>
-          `<button type="button" class="df-chip" onclick="${act}">${esc(txt)} ✕</button>`
-        ).join('')}</div>` : ''}
-
-        <div class="st kpi-5">
-          <div class="s clickable" onclick="go('proyek')"><b style="color:var(--ac)">${actPrj.length}</b><small>Active Projects</small><span class="sub-note">${fPrj.length} total</span></div>
-          ${kpiBox(waiting.length, 'Waiting', 'var(--amb)', { q: 'wait' }, 'External / PIC')}
-          ${kpiBox(open.length, 'Open Tasks', 'inherit', {}, `${done.length} completed`)}
-          ${kpiBox(overdue.length, 'Overdue', 'var(--red)', { q: 'late' }, overdueSub)}
-          ${kpiBox(done.length, 'Completed', 'var(--grn)', { status: 'selesai' }, `${fTasks.length ? Math.round((done.length / fTasks.length) * 100) : 0}% rate`)}
-        </div>
-
-        <div class="sec-hdr">
-          <h3>Overall Portfolio Overview</h3>
-          <span class="sec-sub">Hover or click segments to inspect</span>
-        </div>
-
-        <div class="dash-grid-2">
-          <div class="c static-card">
-            <div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Task Status Distribution</div>
-            ${renderDonut(donutSegments, 'Task Status Distribution', 'Total tasks')}
-          </div>
-
-          <div class="c static-card">
+        <div class="sh"><h3>Overall Portfolio Overview</h3><span class="ss">Hover or click segments to inspect</span></div>
+        <div class="g-dash">
+          <div class="c gl st-c"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Task Status Distribution</div>${renderDonut(donutSegs, 'Task Status Distribution', 'Total tasks')}</div>
+          <div class="c gl st-c">
             <div style="font-weight:700;font-size:14.5px;margin-bottom:4px">Project Stage &amp; Health</div>
-            <div class="metric-list">
-              ${stageList.map(s => `<div class="metric-row"><span style="display:flex;align-items:center;gap:7px"><span class="leg-dot" style="background:${s.color}"></span>${esc(s.label)}</span><b>${s.value}</b></div>`).join('')}
-            </div>
-            <div style="font-weight:700;font-size:13px;margin-top:12px;margin-bottom:4px;color:var(--mu)">Health Summary</div>
-            <div class="metric-list">
-              ${healthList.map(h => `<div class="metric-row"><span style="display:flex;align-items:center;gap:7px"><span class="leg-dot" style="background:${h.color}"></span>${esc(h.label)}</span><b>${h.value}</b></div>`).join('')}
-            </div>
+            ${rows(stages, k => fPrj.filter(p => p.tahap === k).length)}
+            <div style="font-weight:700;font-size:13px;margin:12px 0 4px;color:var(--mu)">Health Summary</div>
+            ${rows(healths, k => fPrj.filter(p => p.kesehatan === k).length)}
           </div>
         </div>
 
-        <div class="dash-grid-2" style="margin-top:12px">
+        <div class="g-dash" style="margin-top:12px">
           <div>
-            <div class="sec-hdr" style="margin-top:6px">
-              <h3>Team Performance</h3>
-              <span class="sec-sub">Click member to toggle filter</span>
-            </div>
-            <div class="c static-card">
-              ${wl.length ? `<div class="bar-chart">${wl.map(w => {
-                const pOpen = (w.open / maxMember) * 100;
-                const pDone = (w.done / maxMember) * 100;
-                const isSel = String(DF.pic) === String(w.id);
-                return `
-                  <div class="bar-group ${isSel ? 'selected' : ''}" onclick="toggleMemberFilter('${esc(w.id)}')">
-                    <div class="bar-top">
-                      <span>${esc(w.n)}${isSel ? ' ✓' : ''}</span>
-                      <span class="m" style="margin-top:0">${w.open} open · ${w.done} done${w.late ? ` · <span class="late">${w.late} late</span>` : ''}</span>
-                    </div>
-                    <div class="stacked-bar">
-                      <div class="stacked-seg" style="width:${pOpen}%;background:#60a5fa" title="Open: ${w.open}"></div>
-                      <div class="stacked-seg" style="width:${pDone}%;background:#4ade80" title="Done: ${w.done}"></div>
-                    </div>
-                  </div>`;
-              }).join('')}</div>` : '<p class="e">No active team members.</p>'}
-            </div>
+            <div class="sh" style="margin-top:6px"><h3>Team Performance</h3><span class="ss">Click member to toggle filter</span></div>
+            <div class="c gl st-c">${wl.length ? `<div class="b-list">${wl.map(w => {
+              const sel = String(DF.pic) === String(w.id);
+              return `<div class="b-grp ${sel ? 'sel' : ''}" onclick="toggleMemberFilter('${esc(w.id)}')">
+                <div class="b-top"><span>${esc(w.n)}${sel ? ' ✓' : ''}</span><span class="m" style="margin-top:0">${w.open} open · ${w.done} done${w.late ? ` · <span class="late">${w.late} late</span>` : ''}</span></div>
+                <div class="stk"><i style="width:${(w.open / maxM) * 100}%;background:#60a5fa"></i><i style="width:${(w.done / maxM) * 100}%;background:#4ade80"></i></div>
+              </div>`;
+            }).join('')}</div>` : '<p class="e gl">No active team members.</p>'}</div>
           </div>
-
           <div>
-            <div class="sec-hdr" style="margin-top:6px">
-              <h3>At-Risk Projects</h3>
-              <span class="sec-sub">${risky.length} flagged</span>
-            </div>
-            ${risky.length ? risky.map(p => `
-              <div class="c" onclick="go('tugas',{project:${p.id}})">
-                <div class="r"><b>${esc(p.nama)}</b><span class="pill" style="color:var(--red);background:var(--red-bg)">At risk</span></div>
-                <div class="m">${esc(p.brand_nama || 'General')} · ${p.tugas_terlambat} overdue · ${Math.round((p.progres || 0) * 100)}% complete</div>
-              </div>`).join('') : '<p class="e">All projects look healthy. 🎉</p>'}
+            <div class="sh" style="margin-top:6px"><h3>At-Risk Projects</h3><span class="ss">${risky.length} flagged</span></div>
+            ${risky.length ? risky.map(p => `<div class="c gl" onclick="go('tugas',{project:${p.id}})"><div class="r"><b>${esc(p.nama)}</b><span class="pill" style="color:var(--red);background:var(--redb)">At risk</span></div><div class="m">${esc(p.brand_nama || 'General')} · ${p.tugas_terlambat} overdue · ${Math.round((p.progres || 0) * 100)}% complete</div></div>`).join('') : '<p class="e gl">All projects look healthy. 🎉</p>'}
           </div>
         </div>
 
-        <div class="sec-hdr">
-          <h3>Brand Performance Overview</h3>
-          <span class="sec-sub">Click a brand to filter tasks</span>
-        </div>
-        ${bl.length ? bl.map(b => `
-          <div class="c" onclick="jumpTasksFromDash({brand:${b.id}})">
-            <div class="r">
-              <b>${esc(b.n)}</b>
-              <span class="pill" style="color:var(--tx);background:rgba(255,255,255,0.45)">${b.pct}% done</span>
-            </div>
-            <div class="m">${b.open} open · ${b.done} completed · ${b.wait} waiting${b.late ? ` · <span class="late">${b.late} overdue</span>` : ''}</div>
-            <div class="bar"><i style="width:${b.pct}%"></i></div>
-          </div>`).join('') : '<p class="e">No brand activity for the selected filter.</p>'}`;
+        <div class="sh"><h3>Brand Performance Overview</h3><span class="ss">Click a brand to filter tasks</span></div>
+        ${bl.length ? bl.map(b => `<div class="c gl" onclick="jumpTasksFromDash({brand:${b.id}})"><div class="r"><b>${esc(b.n)}</b><span class="pill" style="color:var(--tx);background:rgba(255,255,255,.45)">${b.pct}% done</span></div><div class="m">${b.open} open · ${b.done} completed · ${b.wait} waiting${b.late ? ` · <span class="late">${b.late} overdue</span>` : ''}</div><div class="bar"><i style="width:${b.pct}%"></i></div></div>`).join('') : '<p class="e gl">No brand activity for the selected filter.</p>'}`;
     }
 
-    // ---------- Quick Status Picker ----------
-    function pickSt(id) {
-      sheet(
-        `<h3 style="margin-top:0">Update status</h3>` +
-        Object.entries(ST).map(([k, v]) =>
-          `<button type="button" class="b2" style="width:100%;margin:6px 0;text-align:left;background:${v[2]};color:${v[1]}" onclick="setSt(${id},'${k}')">${esc(v[0])}</button>`
-        ).join('')
-      );
-    }
+    // ---------- Modals & CRUD ----------
+    const pickSt = id => sheet(`<h3 style="margin-top:0">Update status</h3>` + Object.entries(ST).map(([k, v]) => `<button type="button" class="b2" style="width:100%;margin:6px 0;text-align:left;background:${v[2]};color:${v[1]}" onclick="setSt(${id},'${k}')">${esc(v[0])}</button>`).join(''));
 
     async function setSt(id, s) {
       const t = tasks.find(x => x.id === id);
       closeS();
-      if (s === 'menunggu' && !t?.menunggu_siapa) {
-        formT(id, 'menunggu');
-        return;
-      }
+      if (s === 'menunggu' && !t?.menunggu_siapa) return formT(id, 'menunggu');
       const { error } = await sb.from('tasks').update({ status: s }).eq('id', id);
       error ? toast(error.message) : load();
     }
 
-    // ---------- Task Form ----------
     function formT(id, st) {
       const t = id ? tasks.find(x => x.id === id) : null;
-      T = t;
-      X = {
-        prio: t?.prioritas || 'sedang',
-        st: st || t?.status || 'belum',
-        wait: t?.menunggu_siapa || '',
-        al: ''
-      };
-
-      sheet(`
-        <h3 style="margin-top:0">${t ? 'Edit task' : 'New task'}</h3>
+      T = t; X = { prio: t?.prioritas || 'sedang', st: st || t?.status || 'belum', wait: t?.menunggu_siapa || '', al: '' };
+      sheet(`<h3 style="margin-top:0">${t ? 'Edit task' : 'New task'}</h3>
         <input id="f_j" placeholder="What needs to be done?" value="${esc(t?.judul || '')}">
         <div class="g2">
           <select id="f_b">${opt(brands.filter(b => b.aktif).map(b => [b.id, b.nama]), t?.brand_id || F.brand, 'Brand…')}</select>
@@ -2120,73 +651,35 @@
         </div>
         <label>Due date</label>
         <input type="date" id="f_t" value="${esc(t?.tenggat || '')}" onchange="$('#al').classList.toggle('hid',!(T&&T.tenggat&&this.value!==T.tenggat))">
-        <div id="al" class="hid">
-          <label>Reason for rescheduling</label>
-          ${chips('al', ALS.map(a => [a, a]))}
-        </div>
-        <label>Priority</label>
-        ${chips('prio', PR)}
+        <div id="al" class="hid"><label>Reason for rescheduling</label>${chips('al', ALS.map(a => [a, a]))}</div>
+        <label>Priority</label>${chips('prio', PR)}
         ${t ? `<label>Status</label>${chips('st', Object.entries(ST).map(([k, v]) => [k, v[0]]))}` : ''}
-        <details ${t ? 'open' : ''}>
-          <summary>Additional details</summary>
-          <label>Project</label>
-          <select id="f_pr">${opt(prj.map(p => [p.id, p.nama]), t?.project_id || F.project, 'No project')}</select>
-          <label>Waiting on (when status is Waiting)</label>
-          ${chips('wait', WAIT.map(w => [w, w]))}
-          <label>Notes</label>
-          <textarea id="f_c" rows="2" placeholder="Context, links, or next steps…">${esc(t?.catatan || '')}</textarea>
+        <details ${t ? 'open' : ''}><summary>Additional details</summary>
+          <label>Project</label><select id="f_pr">${opt(prj.map(p => [p.id, p.nama]), t?.project_id || F.project, 'No project')}</select>
+          <label>Waiting on (when status is Waiting)</label>${chips('wait', WAIT.map(w => [w, w]))}
+          <label>Notes</label><textarea id="f_c" rows="2" placeholder="Context, links, or next steps…">${esc(t?.catatan || '')}</textarea>
         </details>
-        ${t ? '<div id="rw" class="activity-box">Loading activity…</div>' : ''}
-        <div class="g2" style="margin-top:14px">
-          ${t ? `<button type="button" class="b2" onclick="delT(${id})">Delete</button>` : '<span></span>'}
-          <button type="button" class="b1" onclick="saveT(${id || 0})">Save</button>
-        </div>`);
+        ${t ? '<div id="rw" class="act-box">Loading activity…</div>' : ''}
+        <div class="g2" style="margin-top:14px">${t ? `<button type="button" class="b2" onclick="delT(${id})">Delete</button>` : '<span></span>'}<button type="button" class="b1" onclick="saveT(${id || 0})">Save</button></div>`);
 
-      if (t) {
-        sb.from('activity')
-          .select('aksi,detail,created_at,members(nama)')
-          .eq('task_id', id)
-          .order('created_at', { ascending: false })
-          .limit(5)
-          .then(({ data }) => {
-            $('#rw').innerHTML = data?.length
-              ? '<div style="font-weight:700;margin-bottom:6px;text-transform:uppercase;font-size:11px;letter-spacing:0.05em">Recent activity</div>' +
-                data.map(a => `${fmt(a.created_at.slice(0, 10))} · ${esc(a.members?.nama || 'System')} · ${esc(a.aksi)}${a.detail ? ': ' + esc(a.detail) : ''}`).join('<br>')
-              : 'No recent activity.';
-          });
-      }
+      if (t) sb.from('activity').select('aksi,detail,created_at,members(nama)').eq('task_id', id).order('created_at', { ascending: false }).limit(5).then(({ data }) => {
+        $('#rw').innerHTML = data?.length ? '<div style="font-weight:700;margin-bottom:6px;text-transform:uppercase;font-size:11px;letter-spacing:.05em">Recent activity</div>' + data.map(a => `${fmt(a.created_at.slice(0, 10))} · ${esc(a.members?.nama || 'System')} · ${esc(a.aksi)}${a.detail ? ': ' + esc(a.detail) : ''}`).join('<br>') : 'No recent activity.';
+      });
     }
 
     async function saveT(id) {
-      const j = $('#f_j').value.trim();
-      const tg = $('#f_t').value || null;
+      const j = $('#f_j').value.trim(), tg = $('#f_t').value || null;
       if (!j) return toast('Please enter a task title');
       if (!$('#f_b').value) return toast('Please select a brand');
       if (X.st === 'menunggu' && !X.wait) return toast('Please select who you are waiting on');
       const geser = T && T.tenggat && tg !== T.tenggat;
       if (geser && !X.al) return toast('Please select a reschedule reason');
 
-      const row = {
-        judul: j,
-        brand_id: +$('#f_b').value,
-        pic_id: $('#f_p').value || null,
-        tenggat: tg,
-        prioritas: X.prio,
-        status: X.st,
-        project_id: +$('#f_pr').value || null,
-        catatan: $('#f_c').value.trim() || null,
-        menunggu_siapa: X.st === 'menunggu' ? X.wait : null
-      };
+      const row = { judul: j, brand_id: +$('#f_b').value, pic_id: $('#f_p').value || null, tenggat: tg, prioritas: X.prio, status: X.st, project_id: +$('#f_pr').value || null, catatan: $('#f_c').value.trim() || null, menunggu_siapa: X.st === 'menunggu' ? X.wait : null };
       if (geser) row.alasan_geser = X.al;
-
-      const { error } = id
-        ? await sb.from('tasks').update(row).eq('id', id)
-        : await sb.from('tasks').insert(row);
-
+      const { error } = id ? await sb.from('tasks').update(row).eq('id', id) : await sb.from('tasks').insert(row);
       if (error) return toast(error.message);
-      closeS();
-      toast('Saved ✓');
-      load();
+      closeS(); toast('Saved ✓'); load();
     }
 
     async function delT(id) {
@@ -2195,53 +688,30 @@
       error ? toast(error.message) : (closeS(), toast('Deleted'), load());
     }
 
-    // ---------- Project Form ----------
     function formP(id) {
       const p = id ? prj.find(x => x.id === id) : null;
       X = { th: p?.tahap || 'perencanaan' };
-
-      sheet(`
-        <h3 style="margin-top:0">${p ? 'Edit project' : 'New project'}</h3>
+      sheet(`<h3 style="margin-top:0">${p ? 'Edit project' : 'New project'}</h3>
         <input id="p_n" placeholder="Project name" value="${esc(p?.nama || '')}">
         <div class="g2">
           <select id="p_b">${opt(brands.filter(b => b.aktif).map(b => [b.id, b.nama]), p?.brand_id, 'Brand…')}</select>
           <select id="p_o">${opt(mem.filter(m => m.aktif).map(m => [m.id, m.nama]), p?.pemilik_id || me.id)}</select>
         </div>
-        <label>Target date</label>
-        <input type="date" id="p_t" value="${esc(p?.target || '')}">
-        <label>Stage</label>
-        ${chips('th', TH)}
-        <label>Notes</label>
-        <textarea id="p_c" rows="2" placeholder="Scope or regulatory milestone notes…">${esc(p?.catatan || '')}</textarea>
-        <div class="g2" style="margin-top:14px">
-          ${p ? `<button type="button" class="b2" onclick="delP(${id})">Delete</button>` : '<span></span>'}
-          <button type="button" class="b1" onclick="saveP(${id || 0})">Save</button>
-        </div>`);
+        <label>Target date</label><input type="date" id="p_t" value="${esc(p?.target || '')}">
+        <label>Stage</label>${chips('th', TH)}
+        <label>Notes</label><textarea id="p_c" rows="2" placeholder="Scope or regulatory milestone notes…">${esc(p?.catatan || '')}</textarea>
+        <div class="g2" style="margin-top:14px">${p ? `<button type="button" class="b2" onclick="delP(${id})">Delete</button>` : '<span></span>'}<button type="button" class="b1" onclick="saveP(${id || 0})">Save</button></div>`);
     }
 
     async function saveP(id) {
       const n = $('#p_n').value.trim();
       if (!n) return toast('Please enter a project name');
       if (!$('#p_b').value) return toast('Please select a brand');
-
-      const row = {
-        nama: n,
-        brand_id: +$('#p_b').value,
-        pemilik_id: $('#p_o').value || null,
-        target: $('#p_t').value || null,
-        tahap: X.th,
-        catatan: $('#p_c').value.trim() || null
-      };
+      const row = { nama: n, brand_id: +$('#p_b').value, pemilik_id: $('#p_o').value || null, target: $('#p_t').value || null, tahap: X.th, catatan: $('#p_c').value.trim() || null };
       if (!id) row.mulai = new Date().toISOString().slice(0, 10);
-
-      const { error } = id
-        ? await sb.from('projects').update(row).eq('id', id)
-        : await sb.from('projects').insert(row);
-
+      const { error } = id ? await sb.from('projects').update(row).eq('id', id) : await sb.from('projects').insert(row);
       if (error) return toast(error.message);
-      closeS();
-      toast('Saved ✓');
-      load();
+      closeS(); toast('Saved ✓'); load();
     }
 
     async function delP(id) {
