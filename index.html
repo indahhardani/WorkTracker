@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Compliance Tracker</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#f5f6f8;--cd:#fff;--tx:#1c2030;--mu:#6b7285;--ac:#3b5bdb;--ln:#e4e7ee;--red:#e03131;--amb:#f08c00;--grn:#2f9e44;--blu:#1c7ed6}
+@media(prefers-color-scheme:dark){:root{--bg:#12141a;--cd:#1c1f29;--tx:#eceef4;--mu:#9097aa;--ac:#748ffc;--ln:#2c3040}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--ln)}
+header button{background:none;border:0;color:var(--mu);font-size:13px}
+main{padding:14px 14px calc(150px + env(safe-area-inset-bottom));max-width:720px;margin:auto}
+h2{margin:4px 0 12px}h3{margin:18px 0 8px;font-size:15px;color:var(--mu)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:9px 0 7px;color:var(--mu);font-size:11px}
+nav button span{display:block;font-size:20px}nav .on{color:var(--ac);font-weight:600}
+.fab{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:30px;box-shadow:0 4px 14px #0004;z-index:6}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}
+.r{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.m{color:var(--mu);font-size:13px;margin-top:3px}.late{color:var(--red);font-weight:600}
+.pill{color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.s{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;text-align:center}
+.s b{display:block;font-size:28px}.s small{color:var(--mu)}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--grn)}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ch button,.fl button{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:99px;padding:6px 12px;font-size:13px}
+.ch .on,.fl .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.fl{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.fl select{flex:none}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--ln);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit;margin:4px 0}
+label{font-size:13px;color:var(--mu);display:block;margin-top:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.b1,.b2{border:0;border-radius:12px;padding:13px;font-size:16px;margin-top:12px}.b1{background:var(--ac);color:#fff}.b2{background:var(--ln);color:var(--tx)}
+#sh{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;z-index:20}
+#sh .bx{background:var(--bg);width:100%;max-width:720px;margin:auto;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.hid{display:none}.e{color:var(--mu);text-align:center;padding:20px}
+#tt{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:99px;z-index:30;display:none;font-size:14px}
+.lg{max-width:340px;margin:18vh auto;padding:20px;text-align:center}
+.row{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
+summary{margin:10px 0;color:var(--ac)}
+</style></head><body>
+<div id="app"></div><div id="sh" onclick="if(event.target===this)closeS()"><div class="bx" id="bx"></div></div><div id="tt"></div>
+<script>
+// ====== ISI DUA BARIS INI (Supabase > Project Settings > API) ======
+const SB_URL='ISI_URL_SUPABASE', SB_KEY='ISI_ANON_PUBLIC_KEY';
+// ===================================================================
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const ST={belum:['Belum mulai','#868e96'],dikerjakan:['Dikerjakan','#1c7ed6'],menunggu:['Menunggu','#f08c00'],ditahan:['Ditahan','#9c36b5'],selesai:['Selesai','#2f9e44']};
+const HL={aman:['Aman','#2f9e44'],berisiko:['Berisiko','#e03131'],ditahan:['Ditahan','#9c36b5'],selesai:['Selesai','#868e96'],batal:['Batal','#868e96']};
+const PR=[['rendah','Rendah'],['sedang','Sedang'],['tinggi','Tinggi'],['kritis','Kritis']];
+const TH=[['perencanaan','Perencanaan'],['berjalan','Berjalan'],['ditahan','Ditahan'],['selesai','Selesai'],['batal','Batal']];
+const WAIT=['Brand','Manajemen','Vendor / Maklon','Otoritas (BPOM dll)','Tim Internal','Keuangan','Lainnya'];
+const ALS=['Beban kerja saya','Menunggu pihak lain','Perubahan prioritas','Lainnya'];
+let me,mem=[],brands=[],prj=[],tasks=[],tab='hari',F={},X={},T=null,timer;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d?new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'}):'–';
+const toast=m=>{const t=$('#tt');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
+const opt=(a,v,bl)=>(bl!==undefined?`<option value="">${bl}</option>`:'')+a.map(([x,l])=>`<option value="${x}"${String(x)===String(v??'')?' selected':''}>${esc(l)}</option>`).join('');
+const chips=(k,a)=>`<div class="ch" id="g_${k}">${a.map(([v,l])=>`<button type="button" data-v="${esc(v)}" class="${X[k]===v?'on':''}" onclick="pick('${k}',this.dataset.v)">${esc(l)}</button>`).join('')}</div>`;
+function pick(k,v){X[k]=(k==='wait'&&X[k]===v)?'':v;document.querySelectorAll('#g_'+k+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===X[k]))}
+const sheet=h=>{$('#bx').innerHTML=h;$('#sh').style.display='flex'};
+const closeS=()=>$('#sh').style.display='none';
+const nm=()=>mem.find(m=>m.id===me.id)?.nama||me.email.split('@')[0];
+
+// ---------- Login & muat data ----------
+async function init(){const{data:{session}}=await sb.auth.getSession();session?start(session.user):loginUI()}
+function loginUI(){$('#app').innerHTML=`<div class="lg"><h2>Compliance Tracker</h2><input id="em" type="email" placeholder="Email" autocapitalize="off"><input id="pw" type="password" placeholder="Kata sandi" onkeydown="if(event.key==='Enter')login()"><p id="er" class="late"></p><button class="b1" style="width:100%" onclick="login()">Masuk</button></div>`}
+async function login(){const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error)return $('#er').textContent='Email atau kata sandi salah';init()}
+async function start(u){me=u;await load();sb.channel('rt').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(timer);timer=setTimeout(load,400)}).subscribe()}
+async function load(){
+  const[a,b,c,d]=await Promise.all([sb.from('members').select('*'),sb.from('brands').select('*').order('nama'),sb.from('projects_view').select('*').order('target'),sb.from('tasks_view').select('*').order('tenggat',{nullsFirst:false})]);
+  if(a.error||d.error)return toast('Gagal memuat: '+(a.error||d.error).message);
+  mem=a.data;brands=b.data;prj=c.data||[];tasks=d.data;render();
+}
+
+// ---------- Tampilan utama ----------
+function render(){
+  const T3={hari:'Hari Ini',tugas:'Tugas',proyek:'Proyek',dash:'Dashboard'};
+  const v={hari:vHari,tugas:vTugas,proyek:vProyek,dash:vDash}[tab]();
+  $('#app').innerHTML=`<header><b>${T3[tab]}</b><button onclick="sb.auth.signOut().then(()=>location.reload())">Keluar</button></header><main>${v}</main>
+  ${tab!=='dash'?`<button class="fab" onclick="${tab==='proyek'?'formP()':'formT()'}">+</button>`:''}
+  <nav>${[['hari','🏠','Hari Ini'],['tugas','✅','Tugas'],['proyek','📁','Proyek'],['dash','📊','Dashboard']].map(([k,i,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join('')}</nav>`;
+}
+function go(k,f){tab=k;if(f!==undefined)F=f;else if(k!=='tugas')F={};render();scrollTo(0,0)}
+const card=t=>`<div class="c" onclick="formT(${t.id})"><div class="r"><b>${esc(t.judul)}</b><span class="pill" style="background:${ST[t.status][1]}" onclick="event.stopPropagation();pickSt(${t.id})">${ST[t.status][0]}</span></div>
+<div class="m">${esc(t.brand_nama||'')} · ${esc(t.pic_nama||'–')}${t.status==='menunggu'&&t.menunggu_siapa?' · ⏳ '+esc(t.menunggu_siapa):''}</div>
+<div class="m ${t.terlambat?'late':''}">${t.terlambat?'Terlambat '+t.hari_terlambat+' hari':'Tenggat '+fmt(t.tenggat)}${t.perlu_follow_up?' · 🔔 Follow-up':''}</div></div>`;
+const stat=(l,n,c,q)=>`<div class="s" onclick="go('tugas',{q:'${q}'})"><b style="color:${c}">${n}</b><small>${l}</small></div>`;
+
+function vHari(){
+  const o=tasks.filter(t=>t.status!=='selesai');
+  const mine=o.filter(t=>t.pic_id===me.id&&(t.terlambat||t.minggu_ini||t.perlu_follow_up));
+  return `<h2>Halo, ${esc(nm())} 👋</h2><div class="st">${stat('Terlambat',o.filter(t=>t.terlambat).length,'var(--red)','late')}${stat('Menunggu',o.filter(t=>t.status==='menunggu').length,'var(--amb)','wait')}${stat('Minggu ini',o.filter(t=>t.minggu_ini).length,'var(--blu)','wk')}</div>
+  <h3>Perlu perhatian saya</h3>${mine.length?mine.map(card).join(''):'<p class="e">Tidak ada. Santai dulu ☕</p>'}`;
+}
+
+function vTugas(){
+  let L=tasks.filter(t=>F.status?t.status===F.status:t.status!=='selesai');
+  if(F.mine)L=L.filter(t=>t.pic_id===me.id);
+  if(F.brand)L=L.filter(t=>t.brand_id==F.brand);
+  if(F.project)L=L.filter(t=>t.project_id==F.project);
+  if(F.q==='late')L=L.filter(t=>t.terlambat);
+  if(F.q==='wait')L=L.filter(t=>t.status==='menunggu');
+  if(F.q==='wk')L=L.filter(t=>t.minggu_ini);
+  const QN={late:'Terlambat',wait:'Menunggu',wk:'Minggu ini'};
+  const pn=F.project?prj.find(p=>p.id==F.project)?.nama:'';
+  return `<div class="fl"><button class="${F.mine?'on':''}" onclick="F.mine=!F.mine;render()">Punya saya</button>
+  ${F.q?`<button class="on" onclick="delete F.q;render()">${QN[F.q]} ✕</button>`:''}${F.project?`<button class="on" onclick="delete F.project;render()">${esc(pn)} ✕</button>`:''}
+  <select onchange="F.brand=this.value;render()">${opt(brands.map(b=>[b.id,b.nama]),F.brand,'Semua brand')}</select>
+  <select onchange="F.status=this.value;render()">${opt(Object.entries(ST).map(([k,v])=>[k,v[0]]),F.status,'Belum selesai')}</select></div>
+  ${L.length?L.map(card).join(''):'<p class="e">Tidak ada tugas</p>'}`;
+}
+
+function vProyek(){
+  return prj.length?prj.map(p=>{const h=HL[p.kesehatan]||HL.aman,pc=Math.round((p.progres||0)*100);
+  return `<div class="c" onclick="go('tugas',{project:${p.id}})"><div class="r"><b>${esc(p.nama)}</b><span class="pill" style="background:${h[1]}">${h[0]}</span></div>
+  <div class="m">${esc(p.brand_nama||'')} · ${esc(p.pemilik_nama||'–')} · Target ${fmt(p.target)}</div>
+  <div class="bar"><i style="width:${pc}%"></i></div><div class="row"><span class="m">${p.tugas_selesai}/${p.total_tugas} tugas · ${pc}%</span><span class="m" onclick="event.stopPropagation();formP(${p.id})">✎ Ubah</span></div></div>`}).join(''):'<p class="e">Belum ada proyek. Ketuk + untuk membuat.</p>';
+}
+
+function vDash(){
+  const o=tasks.filter(t=>t.status!=='selesai'),act=prj.filter(p=>!['selesai','batal'].includes(p.tahap));
+  const box=(n,l,c)=>`<div class="s"><b style="color:${c||'inherit'}">${n}</b><small>${l}</small></div>`;
+  const wl=mem.filter(m=>m.aktif).map(m=>({n:m.nama,o:o.filter(t=>t.pic_id===m.id).length,l:o.filter(t=>t.pic_id===m.id&&t.terlambat).length}));
+  const mx=Math.max(1,...wl.map(w=>w.o));
+  const bl=brands.map(b=>({n:b.nama,o:o.filter(t=>t.brand_id===b.id).length,l:o.filter(t=>t.brand_id===b.id&&t.terlambat).length,w:o.filter(t=>t.brand_id===b.id&&t.status==='menunggu').length})).filter(b=>b.o);
+  return `<div class="st" style="grid-template-columns:repeat(2,1fr)">${box(act.length,'Proyek aktif')}${box(o.length,'Tugas terbuka')}${box(o.filter(t=>t.terlambat).length,'Terlambat','var(--red)')}${box(tasks.filter(t=>t.status==='selesai').length,'Selesai','var(--grn)')}</div>
+  <h3>Proyek berisiko</h3>${act.filter(p=>p.kesehatan==='berisiko').map(p=>`<div class="c" onclick="go('tugas',{project:${p.id}})"><b>${esc(p.nama)}</b><div class="m">${p.tugas_terlambat} terlambat · ${Math.round(p.progres*100)}% selesai</div></div>`).join('')||'<p class="e">Semua aman 🎉</p>'}
+  <h3>Beban kerja</h3><div class="c">${wl.map(w=>`<div class="row"><span>${esc(w.n)}</span><span class="m">${w.o} terbuka · <span class="late">${w.l} terlambat</span></span></div><div class="bar"><i style="width:${w.o/mx*100}%;background:var(--ac)"></i></div>`).join('')}</div>
+  <h3>Per brand</h3>${bl.map(b=>`<div class="c" onclick="go('tugas',{brand:${b.id}})"><div class="r"><b>${esc(b.n)}</b><span class="m">${b.o} terbuka</span></div><div class="m"><span class="late">${b.l} terlambat</span> · ${b.w} menunggu</div></div>`).join('')}`;
+}
+
+// ---------- Ubah status cepat ----------
+function pickSt(id){sheet(`<h3>Ubah status</h3>`+Object.entries(ST).map(([k,v])=>`<button class="b2" style="width:100%;margin:4px 0;border-left:6px solid ${v[1]}" onclick="setSt(${id},'${k}')">${v[0]}</button>`).join(''))}
+async function setSt(id,s){
+  const t=tasks.find(x=>x.id===id);closeS();
+  if(s==='menunggu'&&!t.menunggu_siapa){formT(id,'menunggu');return}
+  const{error}=await sb.from('tasks').update({status:s}).eq('id',id);error?toast(error.message):load();
+}
+
+// ---------- Form tugas ----------
+function formT(id,st){
+  const t=id?tasks.find(x=>x.id===id):null;T=t;
+  X={prio:t?.prioritas||'sedang',st:st||t?.status||'belum',wait:t?.menunggu_siapa||'',al:''};
+  sheet(`<h3>${t?'Ubah tugas':'Tugas baru'}</h3>
+  <input id="f_j" placeholder="Apa tugasnya?" value="${esc(t?.judul||'')}">
+  <div class="g2"><select id="f_b">${opt(brands.filter(b=>b.aktif).map(b=>[b.id,b.nama]),t?.brand_id||F.brand,'Brand…')}</select>
+  <select id="f_p">${opt(mem.filter(m=>m.aktif).map(m=>[m.id,m.nama]),t?.pic_id||me.id)}</select></div>
+  <label>Tenggat</label><input type="date" id="f_t" value="${t?.tenggat||''}" onchange="$('#al').classList.toggle('hid',!(T&&T.tenggat&&this.value!==T.tenggat))">
+  <div id="al" class="hid"><label>Kenapa digeser?</label>${chips('al',ALS.map(a=>[a,a]))}</div>
+  <label>Prioritas</label>${chips('prio',PR)}
+  ${t?`<label>Status</label>${chips('st',Object.entries(ST).map(([k,v])=>[k,v[0]]))}`:''}
+  <details ${t?'open':''}><summary>Tambah detail</summary>
+  <label>Proyek</label><select id="f_pr">${opt(prj.map(p=>[p.id,p.nama]),t?.project_id||F.project,'Tanpa proyek')}</select>
+  <label>Menunggu siapa? (jika status Menunggu)</label>${chips('wait',WAIT.map(w=>[w,w]))}
+  <label>Catatan</label><textarea id="f_c" rows="2">${esc(t?.catatan||'')}</textarea></details>
+  ${t?'<div id="rw" class="m"></div>':''}
+  <div class="g2">${t?`<button class="b2" onclick="delT(${id})">Hapus</button>`:'<span></span>'}<button class="b1" onclick="saveT(${id||0})">Simpan</button></div>`);
+  if(t)sb.from('activity').select('aksi,detail,created_at,members(nama)').eq('task_id',id).order('created_at',{ascending:false}).limit(5).then(({data})=>{$('#rw').innerHTML=data?.length?'<label>Riwayat</label>'+data.map(a=>`${fmt(a.created_at.slice(0,10))} · ${esc(a.members?.nama||'')} · ${esc(a.aksi)}: ${esc(a.detail||'')}<br>`).join(''):''});
+}
+async function saveT(id){
+  const j=$('#f_j').value.trim(),tg=$('#f_t').value||null;
+  if(!j)return toast('Isi nama tugas dulu');
+  if(!$('#f_b').value)return toast('Pilih brand');
+  if(X.st==='menunggu'&&!X.wait)return toast('Pilih menunggu siapa');
+  const geser=T&&T.tenggat&&tg!==T.tenggat;
+  if(geser&&!X.al)return toast('Pilih alasan tenggat digeser');
+  const row={judul:j,brand_id:+$('#f_b').value,pic_id:$('#f_p').value||null,tenggat:tg,prioritas:X.prio,status:X.st,project_id:+$('#f_pr').value||null,catatan:$('#f_c').value.trim()||null,menunggu_siapa:X.st==='menunggu'?X.wait:null};
+  if(geser)row.alasan_geser=X.al;
+  const{error}=id?await sb.from('tasks').update(row).eq('id',id):await sb.from('tasks').insert(row);
+  if(error)return toast(error.message);closeS();toast('Tersimpan ✓');load();
+}
+async function delT(id){if(!confirm('Hapus tugas ini?'))return;const{error}=await sb.from('tasks').delete().eq('id',id);error?toast(error.message):(closeS(),load())}
+
+// ---------- Form proyek ----------
+function formP(id){
+  const p=id?prj.find(x=>x.id===id):null;X={th:p?.tahap||'perencanaan'};
+  sheet(`<h3>${p?'Ubah proyek':'Proyek baru'}</h3><input id="p_n" placeholder="Nama proyek" value="${esc(p?.nama||'')}">
+  <div class="g2"><select id="p_b">${opt(brands.filter(b=>b.aktif).map(b=>[b.id,b.nama]),p?.brand_id,'Brand…')}</select>
+  <select id="p_o">${opt(mem.filter(m=>m.aktif).map(m=>[m.id,m.nama]),p?.pemilik_id||me.id)}</select></div>
+  <label>Target selesai</label><input type="date" id="p_t" value="${p?.target||''}">
+  <label>Tahap</label>${chips('th',TH)}
+  <label>Catatan</label><textarea id="p_c" rows="2">${esc(p?.catatan||'')}</textarea>
+  <button class="b1" style="width:100%" onclick="saveP(${id||0})">Simpan</button>`);
+}
+async function saveP(id){
+  const n=$('#p_n').value.trim();if(!n)return toast('Isi nama proyek');if(!$('#p_b').value)return toast('Pilih brand');
+  const row={nama:n,brand_id:+$('#p_b').value,pemilik_id:$('#p_o').value||null,target:$('#p_t').value||null,tahap:X.th,catatan:$('#p_c').value.trim()||null};
+  if(!id)row.mulai=new Date().toISOString().slice(0,10);
+  const{error}=id?await sb.from('projects').update(row).eq('id',id):await sb.from('projects').insert(row);
+  if(error)return toast(error.message);closeS();toast('Tersimpan ✓');load();
+}
+init();
+</script></body></html>
