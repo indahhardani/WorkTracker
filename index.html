@@ -12,27 +12,27 @@
     :root {
       --bg-grad: linear-gradient(135deg, #c6b8ff 0%, #b4c8ff 46%, #a6ddf7 100%);
       --glass: rgba(255, 255, 255, 0.44);
-      --glass-strong: rgba(255, 255, 255, 0.62);
-      --glass-field: rgba(255, 255, 255, 0.52);
-      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.64);
+      --glass-field: rgba(255, 255, 255, 0.54);
+      --glass-border: rgba(255, 255, 255, 0.8);
       --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(124, 134, 219, 0.22);
       --glass-sh: 0 12px 28px -10px rgba(79, 86, 158, 0.22), 0 4px 12px -4px rgba(112, 130, 214, 0.14);
       --tx: #23274a;
-      --mu: rgba(35, 39, 74, 0.66);
+      --mu: rgba(35, 39, 74, 0.68);
       --ac: #5b6cf9;
-      --ac-pill: rgba(91, 108, 249, 0.86);
+      --ac-pill: rgba(91, 108, 249, 0.88);
       --red: #d9385a;
-      --red-bg: rgba(255, 198, 212, 0.65);
+      --red-bg: rgba(255, 198, 212, 0.68);
       --amb: #b86b00;
-      --amb-bg: rgba(255, 232, 179, 0.7);
+      --amb-bg: rgba(255, 232, 179, 0.72);
       --grn: #167c56;
-      --grn-bg: rgba(196, 244, 224, 0.68);
+      --grn-bg: rgba(196, 244, 224, 0.7);
       --blu: #2558c9;
-      --blu-bg: rgba(204, 225, 255, 0.7);
+      --blu-bg: rgba(204, 225, 255, 0.72);
       --pur: #6d3fd9;
-      --pur-bg: rgba(226, 210, 255, 0.7);
-      --gry: rgba(35, 39, 74, 0.72);
-      --gry-bg: rgba(236, 240, 252, 0.62);
+      --pur-bg: rgba(226, 210, 255, 0.72);
+      --gry: rgba(35, 39, 74, 0.74);
+      --gry-bg: rgba(236, 240, 252, 0.64);
       --blur: blur(22px) saturate(155%);
     }
 
@@ -40,27 +40,27 @@
       :root {
         --bg-grad: linear-gradient(135deg, #2a2154 0%, #1d2954 48%, #163b57 100%);
         --glass: rgba(255, 255, 255, 0.11);
-        --glass-strong: rgba(255, 255, 255, 0.17);
-        --glass-field: rgba(255, 255, 255, 0.12);
+        --glass-strong: rgba(255, 255, 255, 0.18);
+        --glass-field: rgba(255, 255, 255, 0.13);
         --glass-border: rgba(255, 255, 255, 0.28);
         --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.34), inset 0 -2px 5px rgba(10, 14, 34, 0.45);
         --glass-sh: 0 14px 32px -10px rgba(6, 9, 24, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.35);
         --tx: #f4f6ff;
         --mu: rgba(244, 246, 255, 0.68);
         --ac: #8b9bff;
-        --ac-pill: rgba(124, 142, 255, 0.85);
+        --ac-pill: rgba(124, 142, 255, 0.86);
         --red: #ff8ca3;
-        --red-bg: rgba(145, 34, 62, 0.45);
+        --red-bg: rgba(145, 34, 62, 0.48);
         --amb: #ffd17a;
-        --amb-bg: rgba(138, 86, 12, 0.45);
+        --amb-bg: rgba(138, 86, 12, 0.48);
         --grn: #7ef2be;
-        --grn-bg: rgba(18, 96, 66, 0.45);
+        --grn-bg: rgba(18, 96, 66, 0.48);
         --blu: #8ec0ff;
-        --blu-bg: rgba(28, 66, 145, 0.45);
+        --blu-bg: rgba(28, 66, 145, 0.48);
         --pur: #cfaeff;
-        --pur-bg: rgba(84, 42, 155, 0.45);
-        --gry: rgba(244, 246, 255, 0.75);
-        --gry-bg: rgba(255, 255, 255, 0.14);
+        --pur-bg: rgba(84, 42, 155, 0.48);
+        --gry: rgba(244, 246, 255, 0.76);
+        --gry-bg: rgba(255, 255, 255, 0.15);
       }
     }
 
@@ -137,7 +137,7 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
       border: 1px solid var(--glass-border);
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 12px rgba(255, 255, 255, 0.65);
     }
@@ -173,12 +173,12 @@
       position: relative;
       z-index: 1;
       padding: 18px 16px calc(156px + env(safe-area-inset-bottom));
-      max-width: 760px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
     h2 {
-      margin: 4px 0 16px;
+      margin: 4px 0 14px;
       font-size: 23px;
       font-weight: 800;
       letter-spacing: -0.025em;
@@ -198,7 +198,7 @@
       bottom: 10px;
       left: 12px;
       right: 12px;
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto calc(env(safe-area-inset-bottom) / 2);
       display: flex;
       background: var(--glass-strong);
@@ -352,8 +352,14 @@
       margin-bottom: 14px;
     }
 
-    .st.two-col {
+    .st.kpi-5 {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 720px) {
+      .st.kpi-5 {
+        grid-template-columns: repeat(5, 1fr);
+      }
     }
 
     .s {
@@ -363,7 +369,7 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-rim), var(--glass-sh);
       border-radius: 22px;
-      padding: 15px 10px;
+      padding: 14px 10px;
       text-align: center;
       transition: transform 0.18s ease, background 0.18s ease;
     }
@@ -379,7 +385,7 @@
 
     .s b {
       display: block;
-      font-size: 29px;
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -387,10 +393,205 @@
 
     .s small {
       display: block;
-      margin-top: 5px;
+      margin-top: 4px;
       color: var(--mu);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
+    }
+
+    .s .sub-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 10.5px;
+      color: var(--mu);
+      opacity: 0.9;
+    }
+
+    .dash-filters {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      padding: 13px;
+      margin-bottom: 14px;
+      background: var(--glass);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim), var(--glass-sh);
+      border-radius: 22px;
+    }
+
+    @media (min-width: 720px) {
+      .dash-filters {
+        grid-template-columns: repeat(5, 1fr);
+        align-items: end;
+      }
+    }
+
+    .dash-filters .f-item label {
+      margin-top: 0;
+      margin-bottom: 3px;
+      font-size: 10.5px;
+    }
+
+    .dash-filters .f-item select {
+      margin: 0;
+      padding: 9px 11px;
+      font-size: 13px;
+      border-radius: 14px;
+    }
+
+    .dash-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .dash-grid-2 {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    .sec-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin: 22px 0 10px;
+    }
+
+    .sec-hdr h3 {
+      margin: 0;
+    }
+
+    .sec-sub {
+      font-size: 12px;
+      color: var(--mu);
+      font-weight: 500;
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 540px) {
+      .donut-wrap {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .donut-svg {
+      width: 156px;
+      height: 156px;
+      flex: none;
+    }
+
+    .donut-seg {
+      cursor: pointer;
+      transition: opacity 0.16s ease, stroke-width 0.16s ease;
+    }
+
+    .donut-seg:hover {
+      opacity: 0.85;
+    }
+
+    .donut-legend {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .leg-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 5px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .leg-row:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .leg-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
+    }
+
+    .metric-row:last-child {
+      border-bottom: 0;
+    }
+
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .bar-group {
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .stacked-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .stacked-seg {
+      height: 100%;
+      transition: width 0.3s ease;
     }
 
     .bar {
@@ -406,7 +607,7 @@
     .bar i {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.58));
       border-radius: 999px;
       box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
       transition: width 0.35s ease;
@@ -542,6 +743,13 @@
       box-shadow: var(--glass-rim), 0 4px 12px rgba(79, 86, 158, 0.1);
     }
 
+    .reset-btn {
+      padding: 9px 12px;
+      font-size: 12.5px;
+      border-radius: 14px;
+      width: 100%;
+    }
+
     #sh {
       position: fixed;
       inset: 0;
@@ -583,7 +791,7 @@
     .e {
       color: var(--mu);
       text-align: center;
-      padding: 28px 16px;
+      padding: 24px 16px;
       background: var(--glass);
       backdrop-filter: var(--blur);
       -webkit-backdrop-filter: var(--blur);
@@ -758,6 +966,8 @@
     const ALS = ['My workload', 'Waiting on others', 'Priority shift', 'Other'];
 
     let me, mem = [], brands = [], prj = [], tasks = [], tab = 'hari', F = {}, X = {}, T = null, timer;
+    let DF = { period: 'all', brand: '', pic: '', status: '' };
+    let hoveredDonut = null;
 
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -811,7 +1021,7 @@
     function loginUI() {
       $('#app').innerHTML = `
         <div class="lg">
-          <div class="lg-badge"><span class="glass-orb"></span>Liquid Glass Workspace</div>
+          <div class="lg-badge"><span class="glass-orb"></span>Compliance Workspace</div>
           <h2>Compliance Tracker</h2>
           <p class="sub">Sign in to track regulatory tasks, project health, and team bottlenecks.</p>
           <label for="em">Work email</label>
@@ -914,8 +1124,8 @@
         </div>`;
     };
 
-    const stat = (l, n, c, q) =>
-      `<div class="s clickable" onclick="go('tugas',{q:'${q}'})"><b style="color:${c}">${n}</b><small>${l}</small></div>`;
+    const stat = (l, n, c, q, sub) =>
+      `<div class="s clickable" onclick="go('tugas',{q:'${q}'})"><b style="color:${c}">${n}</b><small>${l}</small>${sub ? `<span class="sub-note">${esc(sub)}</span>` : ''}</div>`;
 
     function vHari() {
       const open = tasks.filter(t => t.status !== 'selesai');
@@ -976,57 +1186,277 @@
       }).join('');
     }
 
-    function vDash() {
-      const open = tasks.filter(t => t.status !== 'selesai');
-      const act = prj.filter(p => !['selesai', 'batal'].includes(p.tahap));
-      const box = (n, l, c) => `<div class="s"><b style="color:${c || 'inherit'}">${n}</b><small>${l}</small></div>`;
+    // ---------- Interactive Dashboard Helpers ----------
+    function setDF(key, val) {
+      DF[key] = val;
+      render();
+    }
 
-      const wl = mem.filter(m => m.aktif).map(m => ({
-        n: m.nama,
-        o: open.filter(t => t.pic_id === m.id).length,
-        l: open.filter(t => t.pic_id === m.id && t.terlambat).length
-      }));
-      const mx = Math.max(1, ...wl.map(w => w.o));
+    function resetDF() {
+      DF = { period: 'all', brand: '', pic: '', status: '' };
+      hoveredDonut = null;
+      render();
+    }
 
-      const bl = brands.map(b => ({
-        id: b.id,
-        n: b.nama,
-        o: open.filter(t => t.brand_id === b.id).length,
-        l: open.filter(t => t.brand_id === b.id && t.terlambat).length,
-        w: open.filter(t => t.brand_id === b.id && t.status === 'menunggu').length
-      })).filter(b => b.o);
+    function filteredDashboardData() {
+      const now = new Date();
+      const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
 
-      const risky = act.filter(p => p.kesehatan === 'berisiko');
+      const fTasks = tasks.filter(t => {
+        if (DF.brand && String(t.brand_id) !== String(DF.brand)) return false;
+        if (DF.pic && String(t.pic_id) !== String(DF.pic)) return false;
+        if (DF.status && t.status !== DF.status) return false;
+        if (DF.period === 'week' && !t.minggu_ini) return false;
+        if (DF.period === 'overdue' && !t.terlambat) return false;
+        if (DF.period === 'month') {
+          const refDate = t.tenggat ? new Date(t.tenggat + 'T00:00:00') : null;
+          if (!refDate || refDate < monthStart) return false;
+        }
+        return true;
+      });
+
+      const fPrj = prj.filter(p => {
+        if (DF.brand && String(p.brand_id) !== String(DF.brand)) return false;
+        if (DF.pic && String(p.pemilik_id) !== String(DF.pic)) return false;
+        return true;
+      });
+
+      return { fTasks, fPrj };
+    }
+
+    function renderDonut(segments, centerTitle, centerSub) {
+      const total = segments.reduce((acc, s) => acc + s.value, 0);
+      const r = 52;
+      const cx = 78;
+      const cy = 78;
+      const circ = 2 * Math.PI * r;
+
+      let offset = 0;
+      const circles = total > 0
+        ? segments.filter(s => s.value > 0).map(s => {
+            const frac = s.value / total;
+            const len = frac * circ;
+            const el = `<circle class="donut-seg" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="18"
+              stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"
+              transform="rotate(-90 ${cx} ${cy})"
+              onmouseenter="hoveredDonut='${esc(s.label)}';render()"
+              onmouseleave="hoveredDonut=null;render()"
+              onclick="${s.onClick || ''}"></circle>`;
+            offset += len;
+            return el;
+          }).join('')
+        : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="18"></circle>`;
+
+      const activeSeg = hoveredDonut ? segments.find(s => s.label === hoveredDonut) : null;
+      const displayMain = activeSeg ? activeSeg.value : total;
+      const displaySub = activeSeg
+        ? `${activeSeg.label} (${total ? Math.round((activeSeg.value / total) * 100) : 0}%)`
+        : centerSub;
+
+      const legendHtml = segments.map(s => {
+        const pct = total ? Math.round((s.value / total) * 100) : 0;
+        return `
+          <div class="leg-row" onclick="${s.onClick || ''}" onmouseenter="hoveredDonut='${esc(s.label)}';render()" onmouseleave="hoveredDonut=null;render()">
+            <span class="leg-left"><span class="leg-dot" style="background:${s.color}"></span>${esc(s.label)}</span>
+            <span><b>${s.value}</b> <span class="sec-sub">(${pct}%)</span></span>
+          </div>`;
+      }).join('');
 
       return `
-        <div class="st two-col">
-          ${box(act.length, 'Active projects')}
-          ${box(open.length, 'Open tasks')}
-          ${box(open.filter(t => t.terlambat).length, 'Overdue', 'var(--red)')}
-          ${box(tasks.filter(t => t.status === 'selesai').length, 'Completed', 'var(--grn)')}
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 156 156" role="img" aria-label="${esc(centerTitle)}">
+            ${circles}
+            <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="currentColor" font-size="22" font-weight="800">${displayMain}</text>
+            <text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="10.5" font-weight="600">${esc(displaySub)}</text>
+          </svg>
+          <div class="donut-legend">${legendHtml}</div>
+        </div>`;
+    }
+
+    function vDash() {
+      const { fTasks, fPrj } = filteredDashboardData();
+      const open = fTasks.filter(t => t.status !== 'selesai');
+      const done = fTasks.filter(t => t.status === 'selesai');
+      const waiting = open.filter(t => t.status === 'menunggu');
+      const overdue = open.filter(t => t.terlambat);
+      const actPrj = fPrj.filter(p => !['selesai', 'batal'].includes(p.tahap));
+
+      const ownOverdue = overdue.filter(t => t.pic_id === me?.id).length;
+      const waitOverdue = overdue.filter(t => t.status === 'menunggu').length;
+      const overdueSub = overdue.length ? `${ownOverdue} mine · ${waitOverdue} waiting` : 'On schedule';
+
+      const kpiBox = (n, l, c, q, sub) =>
+        `<div class="s clickable" onclick="go('tugas',{q:'${q}'})"><b style="color:${c || 'inherit'}">${n}</b><small>${l}</small>${sub ? `<span class="sub-note">${esc(sub)}</span>` : ''}</div>`;
+
+      const stageList = [
+        ['perencanaan', 'Planning', '#60a5fa'],
+        ['berjalan', 'In Progress', '#5b6cf9'],
+        ['ditahan', 'On Hold', '#c084fc'],
+        ['selesai', 'Completed', '#4ade80'],
+        ['batal', 'Cancelled', '#94a3b8']
+      ].map(([k, l, col]) => ({
+        key: k,
+        label: l,
+        color: col,
+        value: fPrj.filter(p => p.tahap === k).length
+      }));
+
+      const healthList = [
+        ['aman', 'Healthy', '#4ade80'],
+        ['berisiko', 'At Risk', '#ff7676'],
+        ['ditahan', 'On Hold', '#c084fc'],
+        ['selesai', 'Completed', '#94a3b8'],
+        ['batal', 'Cancelled', '#64748b']
+      ].map(([k, l, col]) => ({
+        key: k,
+        label: l,
+        color: col,
+        value: fPrj.filter(p => p.kesehatan === k).length
+      }));
+
+      const donutSegments = [
+        { label: 'Not Started', value: fTasks.filter(t => t.status === 'belum').length, color: '#94a3b8', onClick: "go('tugas',{status:'belum'})" },
+        { label: 'In Progress', value: fTasks.filter(t => t.status === 'dikerjakan').length, color: '#60a5fa', onClick: "go('tugas',{status:'dikerjakan'})" },
+        { label: 'Waiting', value: waiting.length, color: '#fbbf24', onClick: "go('tugas',{q:'wait'})" },
+        { label: 'On Hold', value: fTasks.filter(t => t.status === 'ditahan').length, color: '#c084fc', onClick: "go('tugas',{status:'ditahan'})" },
+        { label: 'Done', value: done.length, color: '#4ade80', onClick: "go('tugas',{status:'selesai'})" }
+      ];
+
+      const wl = mem.filter(m => m.aktif).map(m => {
+        const mOpen = open.filter(t => t.pic_id === m.id).length;
+        const mDone = done.filter(t => t.pic_id === m.id).length;
+        const mLate = overdue.filter(t => t.pic_id === m.id).length;
+        return { id: m.id, n: m.nama, open: mOpen, done: mDone, late: mLate, total: mOpen + mDone };
+      });
+      const maxMember = Math.max(1, ...wl.map(w => w.total));
+
+      const bl = brands.map(b => {
+        const bOpen = open.filter(t => t.brand_id === b.id).length;
+        const bDone = done.filter(t => t.brand_id === b.id).length;
+        const bLate = overdue.filter(t => t.brand_id === b.id).length;
+        const bWait = waiting.filter(t => t.brand_id === b.id).length;
+        const bTot = bOpen + bDone;
+        const pct = bTot ? Math.round((bDone / bTot) * 100) : 0;
+        return { id: b.id, n: b.nama, open: bOpen, done: bDone, late: bLate, wait: bWait, pct };
+      }).filter(b => b.open + b.done > 0);
+
+      const risky = actPrj.filter(p => p.kesehatan === 'berisiko');
+
+      return `
+        <h2>Compliance Dashboard</h2>
+
+        <div class="dash-filters">
+          <div class="f-item">
+            <label for="df_p">Reporting Period</label>
+            <select id="df_p" onchange="setDF('period',this.value)">
+              ${opt([['all', 'All Time'], ['week', 'This Week'], ['month', 'This Month'], ['overdue', 'Overdue Only']], DF.period)}
+            </select>
+          </div>
+          <div class="f-item">
+            <label for="df_b">Brand</label>
+            <select id="df_b" onchange="setDF('brand',this.value)">
+              ${opt(brands.map(b => [b.id, b.nama]), DF.brand, 'All brands')}
+            </select>
+          </div>
+          <div class="f-item">
+            <label for="df_m">Team Member</label>
+            <select id="df_m" onchange="setDF('pic',this.value)">
+              ${opt(mem.filter(m => m.aktif).map(m => [m.id, m.nama]), DF.pic, 'All members')}
+            </select>
+          </div>
+          <div class="f-item">
+            <label for="df_s">Status</label>
+            <select id="df_s" onchange="setDF('status',this.value)">
+              ${opt(Object.entries(ST).map(([k, v]) => [k, v[0]]), DF.status, 'All statuses')}
+            </select>
+          </div>
+          <div class="f-item">
+            <button type="button" class="b2 reset-btn" onclick="resetDF()">Reset</button>
+          </div>
         </div>
-        <h3>At-risk projects</h3>
-        ${risky.length ? risky.map(p => `
-          <div class="c" onclick="go('tugas',{project:${p.id}})">
-            <b>${esc(p.nama)}</b>
-            <div class="m">${p.tugas_terlambat} overdue · ${Math.round((p.progres || 0) * 100)}% complete</div>
-          </div>`).join('') : '<p class="e">All projects look healthy. 🎉</p>'}
-        <h3>Team workload</h3>
-        <div class="c static-card">
-          ${wl.map(w => `
-            <div class="row">
-              <span>${esc(w.n)}</span>
-              <span class="m" style="margin-top:0">${w.o} open · <span class="late">${w.l} overdue</span></span>
+
+        <div class="st kpi-5">
+          <div class="s clickable" onclick="go('proyek')"><b style="color:var(--ac)">${actPrj.length}</b><small>Active Projects</small><span class="sub-note">${fPrj.length} total</span></div>
+          ${kpiBox(waiting.length, 'Waiting', 'var(--amb)', 'wait', 'External / PIC')}
+          ${kpiBox(open.length, 'Open Tasks', 'inherit', '', `${done.length} completed`)}
+          ${kpiBox(overdue.length, 'Overdue', 'var(--red)', 'late', overdueSub)}
+          <div class="s clickable" onclick="go('tugas',{status:'selesai'})"><b style="color:var(--grn)">${done.length}</b><small>Completed</small><span class="sub-note">${fTasks.length ? Math.round((done.length / fTasks.length) * 100) : 0}% rate</span></div>
+        </div>
+
+        <div class="sec-hdr">
+          <h3>Overall Portfolio Overview</h3>
+          <span class="sec-sub">Hover or click segments to inspect</span>
+        </div>
+
+        <div class="dash-grid-2">
+          <div class="c static-card">
+            <div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Task Status Distribution</div>
+            ${renderDonut(donutSegments, 'Task Status Distribution', 'Total tasks')}
+          </div>
+
+          <div class="c static-card">
+            <div style="font-weight:700;font-size:14.5px;margin-bottom:4px">Project Stage & Health</div>
+            <div class="metric-list">
+              ${stageList.map(s => `<div class="metric-row"><span style="display:flex;align-items:center;gap:7px"><span class="leg-dot" style="background:${s.color}"></span>${esc(s.label)}</span><b>${s.value}</b></div>`).join('')}
             </div>
-            <div class="bar"><i style="width:${(w.o / mx) * 100}%"></i></div>
-          `).join('')}
+            <div style="font-weight:700;font-size:13px;margin-top:12px;margin-bottom:4px;color:var(--mu)">Health Summary</div>
+            <div class="metric-list">
+              ${healthList.map(h => `<div class="metric-row"><span style="display:flex;align-items:center;gap:7px"><span class="leg-dot" style="background:${h.color}"></span>${esc(h.label)}</span><b>${h.value}</b></div>`).join('')}
+            </div>
+          </div>
         </div>
-        <h3>By brand</h3>
+
+        <div class="dash-grid-2" style="margin-top:12px">
+          <div>
+            <div class="sec-hdr" style="margin-top:6px">
+              <h3>Team Performance</h3>
+              <span class="sec-sub">Open vs Done vs Overdue</span>
+            </div>
+            <div class="c static-card">
+              ${wl.length ? `<div class="bar-chart">${wl.map(w => {
+                const pOpen = (w.open / maxMember) * 100;
+                const pDone = (w.done / maxMember) * 100;
+                return `
+                  <div class="bar-group" onclick="setDF('pic','${esc(w.id)}')" style="cursor:pointer">
+                    <div class="bar-top">
+                      <span>${esc(w.n)}</span>
+                      <span class="m" style="margin-top:0">${w.open} open · ${w.done} done${w.late ? ` · <span class="late">${w.late} late</span>` : ''}</span>
+                    </div>
+                    <div class="stacked-bar">
+                      <div class="stacked-seg" style="width:${pOpen}%;background:#60a5fa" title="Open: ${w.open}"></div>
+                      <div class="stacked-seg" style="width:${pDone}%;background:#4ade80" title="Done: ${w.done}"></div>
+                    </div>
+                  </div>`;
+              }).join('')}</div>` : '<p class="e">No active team members.</p>'}
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-hdr" style="margin-top:6px">
+              <h3>At-Risk Projects</h3>
+              <span class="sec-sub">${risky.length} flagged</span>
+            </div>
+            ${risky.length ? risky.map(p => `
+              <div class="c" onclick="go('tugas',{project:${p.id}})">
+                <div class="r"><b>${esc(p.nama)}</b><span class="pill" style="color:var(--red);background:var(--red-bg)">At risk</span></div>
+                <div class="m">${esc(p.brand_nama || 'General')} · ${p.tugas_terlambat} overdue · ${Math.round((p.progres || 0) * 100)}% complete</div>
+              </div>`).join('') : '<p class="e">All projects look healthy. 🎉</p>'}
+          </div>
+        </div>
+
+        <div class="sec-hdr">
+          <h3>Brand Performance Overview</h3>
+          <span class="sec-sub">Click a brand to filter tasks</span>
+        </div>
         ${bl.length ? bl.map(b => `
           <div class="c" onclick="go('tugas',{brand:${b.id}})">
-            <div class="r"><b>${esc(b.n)}</b><span class="m" style="margin-top:0">${b.o} open</span></div>
-            <div class="m"><span class="late">${b.l} overdue</span> · ${b.w} waiting</div>
-          </div>`).join('') : '<p class="e">No open tasks by brand.</p>'}`;
+            <div class="r">
+              <b>${esc(b.n)}</b>
+              <span class="pill" style="color:var(--tx);background:rgba(255,255,255,0.45)">${b.pct}% done</span>
+            </div>
+            <div class="m">${b.open} open · ${b.done} completed · ${b.wait} waiting${b.late ? ` · <span class="late">${b.late} overdue</span>` : ''}</div>
+            <div class="bar"><i style="width:${b.pct}%"></i></div>
+          </div>`).join('') : '<p class="e">No brand activity for the selected filter.</p>'}`;
     }
 
     // ---------- Quick Status Picker ----------
