@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Compliance Tracker</title>
+  <meta name="theme-color" content="#b8c4ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Work Tracker">
+  <title>Work Tracker — Regulatory & Technical Compliance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,9 +16,9 @@
     :root {
       --bg-grad: linear-gradient(135deg, #c6b8ff 0%, #b4c8ff 46%, #a6ddf7 100%);
       --glass: rgba(255, 255, 255, 0.44);
-      --glass-strong: rgba(255, 255, 255, 0.64);
+      --glass-strong: rgba(255, 255, 255, 0.65);
       --glass-field: rgba(255, 255, 255, 0.54);
-      --glass-border: rgba(255, 255, 255, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.82);
       --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(124, 134, 219, 0.22);
       --glass-sh: 0 12px 28px -10px rgba(79, 86, 158, 0.22), 0 4px 12px -4px rgba(112, 130, 214, 0.14);
       --tx: #23274a;
@@ -34,6 +38,7 @@
       --gry: rgba(35, 39, 74, 0.74);
       --gry-bg: rgba(236, 240, 252, 0.64);
       --blur: blur(22px) saturate(155%);
+      --sb-w: 248px;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -93,23 +98,331 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
-      filter: blur(60px);
+      filter: blur(64px);
     }
 
     body::before {
-      width: 340px;
-      height: 340px;
-      top: -80px;
-      left: -70px;
-      background: rgba(255, 255, 255, 0.36);
+      width: 360px;
+      height: 360px;
+      top: -90px;
+      left: -80px;
+      background: rgba(255, 255, 255, 0.38);
     }
 
     body::after {
-      width: 380px;
-      height: 380px;
-      bottom: 60px;
+      width: 400px;
+      height: 400px;
+      bottom: 40px;
       right: -90px;
-      background: rgba(154, 173, 255, 0.34);
+      background: rgba(154, 173, 255, 0.35);
+    }
+
+    /* ---------- Liquid Glass Splash Screen ---------- */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-grad);
+      transition: opacity 0.42s ease, transform 0.42s ease, visibility 0.42s ease;
+    }
+
+    #splash.hide {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      padding: 32px 26px;
+      border-radius: 30px;
+      text-align: center;
+      background: var(--glass-strong);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim), var(--glass-sh);
+      overflow: hidden;
+    }
+
+    .splash-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+      transform: translateX(-120%);
+      animation: shimmerSweep 2.1s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%); }
+      65%, 100% { transform: translateX(120%); }
+    }
+
+    .splash-emblem {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      background: var(--glass-field);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim), 0 0 26px rgba(255, 255, 255, 0.55);
+      animation: pulseOrb 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.03); }
+    }
+
+    .splash-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .splash-sub {
+      margin: 5px 0 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mu);
+    }
+
+    .splash-track {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      overflow: hidden;
+    }
+
+    .splash-fill {
+      height: 100%;
+      width: 45%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), var(--ac));
+      animation: splashBar 1.25s ease-in-out infinite;
+    }
+
+    @keyframes splashBar {
+      0% { transform: translateX(-80%); width: 45%; }
+      50% { width: 65%; }
+      100% { transform: translateX(190%); width: 45%; }
+    }
+
+    .splash-status {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mu);
+    }
+
+    /* ---------- App Shell & Left Sidebar ---------- */
+    .shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    aside.sidebar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      bottom: 14px;
+      width: var(--sb-w);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 14px;
+      border-radius: 26px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim), var(--glass-sh);
+      transform: translateX(calc(-100% - 28px));
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    aside.sidebar.open {
+      transform: translateX(0);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(20, 24, 52, 0.34);
+      backdrop-filter: blur(6px);
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .sb-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex: none;
+      background: var(--glass-field);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim);
+    }
+
+    .sb-brand-text b {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .sb-brand-text small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--mu);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .sb-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 17px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--mu);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .sb-item:hover {
+      color: var(--tx);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .sb-item.on {
+      color: var(--tx);
+      font-weight: 700;
+      background: var(--glass-field);
+      border-color: var(--glass-border);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.88), 0 4px 12px rgba(79, 86, 158, 0.12);
+    }
+
+    .sb-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sb-item-icon {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .sb-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--tx);
+    }
+
+    .sb-footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sb-user {
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 12px;
+    }
+
+    .sb-user b {
+      display: block;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sb-user span {
+      display: block;
+      color: var(--mu);
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .content-col {
+      min-height: 100vh;
+    }
+
+    @media (min-width: 860px) {
+      aside.sidebar {
+        transform: translateX(0);
+      }
+      .drawer-backdrop,
+      .menu-toggle-btn {
+        display: none !important;
+      }
+      .content-col {
+        padding-left: calc(var(--sb-w) + 28px);
+      }
     }
 
     header {
@@ -119,6 +432,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: calc(12px + env(safe-area-inset-top)) 18px 12px;
       background: var(--glass-strong);
       backdrop-filter: var(--blur);
@@ -127,17 +441,32 @@
       box-shadow: 0 4px 20px rgba(79, 86, 158, 0.08);
     }
 
-    .brand-hdr {
+    .hdr-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
+    .menu-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim);
+      color: var(--tx);
+      cursor: pointer;
+    }
+
     .glass-orb {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid var(--glass-border);
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 12px rgba(255, 255, 255, 0.65);
     }
@@ -148,7 +477,13 @@
       letter-spacing: -0.02em;
     }
 
-    header button.out-btn {
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
       background: var(--glass);
       backdrop-filter: var(--blur);
       -webkit-backdrop-filter: var(--blur);
@@ -164,16 +499,22 @@
       transition: transform 0.16s ease, background 0.16s ease;
     }
 
-    header button.out-btn:hover {
+    .pill-btn:hover {
       background: var(--glass-strong);
       transform: translateY(-1px);
+    }
+
+    .pill-btn.primary {
+      background: var(--ac-pill);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.65);
     }
 
     main {
       position: relative;
       z-index: 1;
-      padding: 18px 16px calc(156px + env(safe-area-inset-bottom));
-      max-width: 920px;
+      padding: 18px 16px calc(124px + env(safe-area-inset-bottom));
+      max-width: 940px;
       margin: 0 auto;
     }
 
@@ -193,61 +534,10 @@
       color: var(--mu);
     }
 
-    nav {
-      position: fixed;
-      bottom: 10px;
-      left: 12px;
-      right: 12px;
-      max-width: 760px;
-      margin: 0 auto calc(env(safe-area-inset-bottom) / 2);
-      display: flex;
-      background: var(--glass-strong);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), var(--glass-sh);
-      border-radius: 24px;
-      padding: 4px 6px;
-      z-index: 15;
-    }
-
-    nav button {
-      flex: 1;
-      border: 0;
-      background: transparent;
-      padding: 8px 4px;
-      color: var(--mu);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      border-radius: 18px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    nav button span {
-      display: block;
-      font-size: 19px;
-      line-height: 1.2;
-      margin-bottom: 2px;
-      transition: transform 0.2s ease;
-    }
-
-    nav .on {
-      color: var(--tx);
-      font-weight: 700;
-      background: var(--glass-field);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(79, 86, 158, 0.12);
-    }
-
-    nav .on span {
-      transform: translateY(-1px) scale(1.06);
-    }
-
     .fab {
       position: fixed;
-      right: 20px;
-      bottom: calc(84px + env(safe-area-inset-bottom));
+      right: 22px;
+      bottom: calc(24px + env(safe-area-inset-bottom));
       width: 58px;
       height: 58px;
       border-radius: 20px;
@@ -270,7 +560,7 @@
 
     .fab:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
     }
 
     .fab:active {
@@ -493,7 +783,7 @@
 
     .donut-seg {
       cursor: pointer;
-      transition: opacity 0.16s ease, stroke-width 0.16s ease;
+      transition: opacity 0.16s ease;
     }
 
     .donut-seg:hover {
@@ -560,7 +850,7 @@
     .bar-chart {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       margin-top: 6px;
     }
 
@@ -569,6 +859,7 @@
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
     }
 
     .bar-top {
@@ -668,6 +959,12 @@
       flex: none;
     }
 
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
     input,
     select,
     textarea {
@@ -685,6 +982,27 @@
       font-weight: 500;
       margin: 5px 0;
       transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .input-wrap input {
+      padding-right: 44px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--mu);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 10px;
+    }
+
+    .eye-btn:hover {
+      color: var(--tx);
+      background: rgba(255, 255, 255, 0.35);
     }
 
     input:focus,
@@ -791,7 +1109,7 @@
     .e {
       color: var(--mu);
       text-align: center;
-      padding: 24px 16px;
+      padding: 28px 16px;
       background: var(--glass);
       backdrop-filter: var(--blur);
       -webkit-backdrop-filter: var(--blur);
@@ -815,30 +1133,41 @@
       color: var(--tx);
       padding: 10px 18px;
       border-radius: 999px;
-      z-index: 50;
+      z-index: 60;
       display: none;
       font-size: 13.5px;
       font-weight: 700;
       white-space: nowrap;
     }
 
+    /* ---------- Enhanced Liquid Glass Login ---------- */
+    .login-stage {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
     .lg {
-      max-width: 380px;
-      margin: 13vh auto;
-      padding: 26px 22px;
+      width: 100%;
+      max-width: 400px;
+      padding: 28px 24px;
       background: var(--glass-strong);
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-rim), var(--glass-sh);
-      border-radius: 26px;
+      border-radius: 28px;
     }
 
     .lg-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--tx);
       background: var(--glass-field);
@@ -849,14 +1178,26 @@
     }
 
     .lg h2 {
-      margin: 0 0 6px;
-      font-size: 22px;
+      margin: 0 0 5px;
+      font-size: 24px;
     }
 
     .lg p.sub {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       color: var(--mu);
       font-size: 13.5px;
+    }
+
+    .lg-err {
+      margin: 10px 0 0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--red-bg);
+      border: 1px solid rgba(217, 56, 90, 0.35);
+      color: var(--red);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
     }
 
     .row {
@@ -899,7 +1240,7 @@
 
     @media (min-width: 640px) {
       main {
-        padding: 24px 24px calc(120px + env(safe-area-inset-bottom));
+        padding: 24px 24px calc(110px + env(safe-area-inset-bottom));
       }
       #sh {
         align-items: center;
@@ -917,6 +1258,17 @@
   </style>
 </head>
 <body>
+  <!-- Liquid Glass Splash Screen -->
+  <div id="splash" aria-hidden="true">
+    <div class="splash-card">
+      <div class="splash-emblem">🛡️</div>
+      <h1 class="splash-title">Work Tracker</h1>
+      <p class="splash-sub">Regulatory &amp; Technical Compliance</p>
+      <div class="splash-track"><div class="splash-fill"></div></div>
+      <div class="splash-status" id="splash_msg">Loading workspace...</div>
+    </div>
+  </div>
+
   <div id="app"></div>
   <div id="sh" onclick="if(event.target===this)closeS()">
     <div class="bx" id="bx"></div>
@@ -965,9 +1317,13 @@
     const WAIT = ['Brand', 'Management', 'Vendor / Co-packer', 'Authorities (BPOM, etc.)', 'Internal Team', 'Finance', 'Other'];
     const ALS = ['My workload', 'Waiting on others', 'Priority shift', 'Other'];
 
-    let me, mem = [], brands = [], prj = [], tasks = [], tab = 'hari', F = {}, X = {}, T = null, timer;
+    // Menu order: Dashboard first, then My Work, Tasks, Projects
+    let me, mem = [], brands = [], prj = [], tasks = [], tab = 'dash', F = {}, X = {}, T = null, timer;
     let DF = { period: 'all', brand: '', pic: '', status: '' };
     let hoveredDonut = null;
+    let drawerOpen = false;
+    let deferredInstallPrompt = null;
+    let splashDismissed = false;
 
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -1010,35 +1366,161 @@
     };
 
     const closeS = () => { $('#sh').style.display = 'none'; };
-    const nm = () => mem.find(m => m.id === me.id)?.nama || me.email.split('@')[0];
+    const nm = () => mem.find(m => m.id === me?.id)?.nama || me?.email?.split('@')[0] || 'User';
+
+    function hideSplash(msg) {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      if (msg && $('#splash_msg')) $('#splash_msg').textContent = msg;
+      setTimeout(() => {
+        const sp = $('#splash');
+        if (sp) sp.classList.add('hide');
+      }, 280);
+    }
+
+    // ---------- Chrome PWA Install Support ----------
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (me) render();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      toast('Work Tracker installed ✓');
+      if (me) render();
+    });
+
+    async function installApp() {
+      if (!deferredInstallPrompt) {
+        return toast('Use Chrome menu ⋮ → Install app / Add to Home screen');
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (outcome === 'accepted') toast('Installing Work Tracker...');
+      render();
+    }
+
+    function setupPWA() {
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c6b8ff"/><stop offset="50%" stop-color="#b4c8ff"/><stop offset="100%" stop-color="#a6ddf7"/></linearGradient></defs><rect width="192" height="192" rx="44" fill="url(#g)"/><rect x="28" y="28" width="136" height="136" rx="34" fill="rgba(255,255,255,0.58)" stroke="rgba(255,255,255,0.9)" stroke-width="4"/><text x="96" y="114" font-size="64" text-anchor="middle">🛡️</text></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+        const linkIcon = document.createElement('link');
+        linkIcon.rel = 'icon';
+        linkIcon.type = 'image/svg+xml';
+        linkIcon.href = iconUrl;
+        document.head.appendChild(linkIcon);
+
+        const manifest = {
+          name: 'Work Tracker',
+          short_name: 'Work Tracker',
+          description: 'Regulatory & Technical Compliance',
+          start_url: location.href,
+          scope: './',
+          display: 'standalone',
+          background_color: '#b4c8ff',
+          theme_color: '#b4c8ff',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
+          ]
+        };
+
+        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const mUrl = URL.createObjectURL(mBlob);
+        const linkMan = document.createElement('link');
+        linkMan.rel = 'manifest';
+        linkMan.href = mUrl;
+        document.head.appendChild(linkMan);
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+          const swCode = `
+            const CACHE = 'work-tracker-glass-v1';
+            self.addEventListener('install', e => {
+              self.skipWaiting();
+              e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']).catch(() => {})));
+            });
+            self.addEventListener('activate', e => {
+              e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+              self.clients.claim();
+            });
+            self.addEventListener('fetch', e => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (_) {}
+    }
 
     // ---------- Auth & Data Loading ----------
     async function init() {
-      const { data: { session } } = await sb.auth.getSession();
-      session ? start(session.user) : loginUI();
+      setupPWA();
+      const safetyTimer = setTimeout(() => hideSplash('Ready'), 2400);
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session) {
+          await start(session.user);
+        } else {
+          loginUI();
+        }
+      } finally {
+        clearTimeout(safetyTimer);
+        hideSplash('Ready');
+      }
+    }
+
+    function togglePw() {
+      const inp = $('#pw');
+      const btn = $('#eye_btn');
+      if (!inp) return;
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      if (btn) btn.textContent = isHidden ? '🙈' : '👁️';
     }
 
     function loginUI() {
       $('#app').innerHTML = `
-        <div class="lg">
-          <div class="lg-badge"><span class="glass-orb"></span>Compliance Workspace</div>
-          <h2>Compliance Tracker</h2>
-          <p class="sub">Sign in to track regulatory tasks, project health, and team bottlenecks.</p>
-          <label for="em">Work email</label>
-          <input id="em" type="email" placeholder="name@company.com" autocapitalize="off" autocomplete="email">
-          <label for="pw">Password</label>
-          <input id="pw" type="password" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
-          <p id="er" class="late" style="margin:8px 0 0;min-height:18px"></p>
-          <button class="b1" style="width:100%;margin-top:14px" onclick="login()">Sign in</button>
+        <div class="login-stage">
+          <div class="lg">
+            <div class="lg-badge"><span class="glass-orb"></span>Regulatory &amp; Technical Compliance</div>
+            <h2>Work Tracker</h2>
+            <p class="sub">Sign in to monitor compliance tasks, project health, and team bottlenecks.</p>
+            <label for="em">Work email</label>
+            <input id="em" type="email" placeholder="name@company.com" autocapitalize="off" autocomplete="email" onkeydown="if(event.key==='Enter')login()">
+            <label for="pw">Password</label>
+            <div class="input-wrap">
+              <input id="pw" type="password" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+              <button type="button" id="eye_btn" class="eye-btn" aria-label="Toggle password visibility" onclick="togglePw()">👁️</button>
+            </div>
+            <p id="er" class="lg-err"></p>
+            <button id="login_btn" class="b1" style="width:100%;margin-top:16px" onclick="login()">Sign in</button>
+          </div>
         </div>`;
     }
 
     async function login() {
-      const { error } = await sb.auth.signInWithPassword({
-        email: $('#em').value.trim(),
-        password: $('#pw').value
-      });
-      if (error) return $('#er').textContent = 'Invalid email or password.';
+      const em = $('#em')?.value.trim() || '';
+      const pw = $('#pw')?.value || '';
+      const er = $('#er');
+      const btn = $('#login_btn');
+      if (er) { er.style.display = 'none'; er.textContent = ''; }
+      if (!em || !pw) {
+        if (er) { er.textContent = 'Please enter both work email and password.'; er.style.display = 'block'; }
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
+      const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
+      if (btn) { btn.disabled = false; btn.textContent = 'Sign in'; }
+      if (error) {
+        if (er) { er.textContent = 'Invalid email or password.'; er.style.display = 'block'; }
+        return;
+      }
       init();
     }
 
@@ -1068,38 +1550,88 @@
       render();
     }
 
-    // ---------- Main Views ----------
+    // ---------- Left Sidebar & Main Views ----------
+    function toggleDrawer(force) {
+      drawerOpen = typeof force === 'boolean' ? force : !drawerOpen;
+      const sbEl = $('#left_sb');
+      const bdEl = $('#drawer_bd');
+      if (sbEl) sbEl.classList.toggle('open', drawerOpen);
+      if (bdEl) bdEl.classList.toggle('open', drawerOpen);
+    }
+
     function render() {
       const titles = {
-        hari: 'Today',
+        dash: 'Dashboard',
+        hari: 'My Work',
         tugas: 'Tasks',
-        proyek: 'Projects',
-        dash: 'Dashboard'
+        proyek: 'Projects'
       };
+
+      const openAll = tasks.filter(t => t.status !== 'selesai');
+      const myAttentionCount = openAll.filter(t => t.pic_id === me?.id && (t.terlambat || t.minggu_ini || t.perlu_follow_up)).length;
+      const actPrjCount = prj.filter(p => !['selesai', 'batal'].includes(p.tahap)).length;
+
+      const navItems = [
+        ['dash', '📊', 'Dashboard', actPrjCount],
+        ['hari', '✨', 'My Work', myAttentionCount],
+        ['tugas', '✅', 'Tasks', openAll.length],
+        ['proyek', '📁', 'Projects', prj.length]
+      ];
+
       const view = {
-        hari: vHari,
-        tugas: vTugas,
-        proyek: vProyek,
-        dash: vDash
+        dash: vDash,
+        hari: vMyWork,
+        tugas: vTasks,
+        proyek: vProjects
       }[tab]();
 
       $('#app').innerHTML = `
-        <header>
-          <div class="brand-hdr"><span class="glass-orb"></span><b>${titles[tab]}</b></div>
-          <button class="out-btn" onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>
-        </header>
-        <main>${view}</main>
-        ${tab !== 'dash' ? `<button class="fab" aria-label="Create new" onclick="${tab === 'proyek' ? 'formP()' : 'formT()'}">+</button>` : ''}
-        <nav>
-          ${[
-            ['hari', '🏠', 'Today'],
-            ['tugas', '✅', 'Tasks'],
-            ['proyek', '📁', 'Projects'],
-            ['dash', '📊', 'Dashboard']
-          ].map(([k, i, l]) =>
-            `<button class="${tab === k ? 'on' : ''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`
-          ).join('')}
-        </nav>`;
+        <div class="drawer-backdrop ${drawerOpen ? 'open' : ''}" id="drawer_bd" onclick="toggleDrawer(false)"></div>
+        <div class="shell">
+          <aside class="sidebar ${drawerOpen ? 'open' : ''}" id="left_sb" aria-label="Main navigation">
+            <div>
+              <div class="sb-brand">
+                <div class="sb-icon">🛡️</div>
+                <div class="sb-brand-text">
+                  <b>Work Tracker</b>
+                  <small>Regulatory &amp; Technical Compliance</small>
+                </div>
+              </div>
+              <nav class="sb-nav" aria-label="Workspace sections">
+                ${navItems.map(([k, ic, lb, cnt]) => `
+                  <button type="button" class="sb-item ${tab === k ? 'on' : ''}" onclick="go('${k}');toggleDrawer(false)">
+                    <span class="sb-item-left"><span class="sb-item-icon">${ic}</span><span>${esc(lb)}</span></span>
+                    <span class="sb-badge">${cnt}</span>
+                  </button>
+                `).join('')}
+              </nav>
+            </div>
+            <div class="sb-footer">
+              <div class="sb-user">
+                <b>${esc(nm())}</b>
+                <span>${esc(me?.email || '')}</span>
+              </div>
+              ${deferredInstallPrompt ? `<button type="button" class="pill-btn primary" onclick="installApp()">⬇ Install App</button>` : ''}
+              <button type="button" class="pill-btn" onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>
+            </div>
+          </aside>
+
+          <div class="content-col">
+            <header>
+              <div class="hdr-left">
+                <button type="button" class="menu-toggle-btn" aria-label="Open menu" onclick="toggleDrawer()">☰</button>
+                <span class="glass-orb"></span>
+                <b>${esc(titles[tab])}</b>
+              </div>
+              <div class="hdr-actions">
+                ${deferredInstallPrompt ? `<button type="button" class="pill-btn primary" onclick="installApp()">Install</button>` : ''}
+                <button type="button" class="pill-btn" onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>
+              </div>
+            </header>
+            <main>${view}</main>
+          </div>
+        </div>
+        ${tab !== 'dash' ? `<button type="button" class="fab" aria-label="Create new" onclick="${tab === 'proyek' ? 'formP()' : 'formT()'}">+</button>` : ''}`;
     }
 
     function go(k, f) {
@@ -1127,7 +1659,7 @@
     const stat = (l, n, c, q, sub) =>
       `<div class="s clickable" onclick="go('tugas',{q:'${q}'})"><b style="color:${c}">${n}</b><small>${l}</small>${sub ? `<span class="sub-note">${esc(sub)}</span>` : ''}</div>`;
 
-    function vHari() {
+    function vMyWork() {
       const open = tasks.filter(t => t.status !== 'selesai');
       const mine = open.filter(t => t.pic_id === me.id && (t.terlambat || t.minggu_ini || t.perlu_follow_up));
 
@@ -1142,7 +1674,7 @@
         ${mine.length ? mine.map(card).join('') : '<p class="e">All caught up — nothing urgent on your plate right now. ☕</p>'}`;
     }
 
-    function vTugas() {
+    function vTasks() {
       let list = tasks.filter(t => F.status ? t.status === F.status : t.status !== 'selesai');
       if (F.mine) list = list.filter(t => t.pic_id === me.id);
       if (F.brand) list = list.filter(t => t.brand_id == F.brand);
@@ -1156,16 +1688,16 @@
 
       return `
         <div class="fl">
-          <button class="${F.mine ? 'on' : ''}" onclick="F.mine=!F.mine;render()">Mine</button>
-          ${F.q ? `<button class="on" onclick="delete F.q;render()">${esc(QN[F.q])} ✕</button>` : ''}
-          ${F.project ? `<button class="on" onclick="delete F.project;render()">${esc(pn)} ✕</button>` : ''}
+          <button type="button" class="${F.mine ? 'on' : ''}" onclick="F.mine=!F.mine;render()">Mine</button>
+          ${F.q ? `<button type="button" class="on" onclick="delete F.q;render()">${esc(QN[F.q])} ✕</button>` : ''}
+          ${F.project ? `<button type="button" class="on" onclick="delete F.project;render()">${esc(pn)} ✕</button>` : ''}
           <select aria-label="Filter by brand" onchange="F.brand=this.value;render()">${opt(brands.map(b => [b.id, b.nama]), F.brand, 'All brands')}</select>
           <select aria-label="Filter by status" onchange="F.status=this.value;render()">${opt(Object.entries(ST).map(([k, v]) => [k, v[0]]), F.status, 'Open tasks')}</select>
         </div>
         ${list.length ? list.map(card).join('') : '<p class="e">No matching tasks found.</p>'}`;
     }
 
-    function vProyek() {
+    function vProjects() {
       if (!prj.length) return '<p class="e">No projects yet. Tap + to create one.</p>';
       return prj.map(p => {
         const h = HL[p.kesehatan] || HL.aman;
@@ -1395,7 +1927,7 @@
           </div>
 
           <div class="c static-card">
-            <div style="font-weight:700;font-size:14.5px;margin-bottom:4px">Project Stage & Health</div>
+            <div style="font-weight:700;font-size:14.5px;margin-bottom:4px">Project Stage &amp; Health</div>
             <div class="metric-list">
               ${stageList.map(s => `<div class="metric-row"><span style="display:flex;align-items:center;gap:7px"><span class="leg-dot" style="background:${s.color}"></span>${esc(s.label)}</span><b>${s.value}</b></div>`).join('')}
             </div>
@@ -1417,7 +1949,7 @@
                 const pOpen = (w.open / maxMember) * 100;
                 const pDone = (w.done / maxMember) * 100;
                 return `
-                  <div class="bar-group" onclick="setDF('pic','${esc(w.id)}')" style="cursor:pointer">
+                  <div class="bar-group" onclick="setDF('pic','${esc(w.id)}')">
                     <div class="bar-top">
                       <span>${esc(w.n)}</span>
                       <span class="m" style="margin-top:0">${w.open} open · ${w.done} done${w.late ? ` · <span class="late">${w.late} late</span>` : ''}</span>
