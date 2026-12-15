@@ -81,13 +81,12 @@
     .col{min-height:100vh}
     @media(min-width:860px){aside.sb{transform:translateX(0)}.bd,.m-btn{display:none!important}.col{padding-left:calc(var(--sb) + 28px)}}
 
-    header{position:sticky;top:0;z-index:12;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--glb)}
-    .m-btn{width:38px;height:38px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:var(--tx);cursor:pointer}
-    .orb{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.78);border:1px solid var(--glb);box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.65)}
+    .m-btn{position:fixed;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:18;width:42px;height:42px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:var(--tx);cursor:pointer}
     .pbtn{color:var(--tx);font:600 12.5px/1 inherit;padding:7px 14px;border-radius:999px;cursor:pointer;transition:transform .16s ease,background .16s ease}
     .pbtn:hover{background:var(--gls);transform:translateY(-1px)}
     .pbtn.pri{background:var(--acp);color:#fff;border-color:rgba(255,255,255,.65)}
     main{position:relative;z-index:1;padding:18px 16px calc(124px + env(safe-area-inset-bottom));max-width:940px;margin:0 auto}
+    @media(max-width:859px){main{padding-top:calc(68px + env(safe-area-inset-top))}}
     h2{margin:4px 0 14px;font-size:23px;font-weight:800;letter-spacing:-.025em}
     h3{margin:22px 0 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
 
@@ -173,7 +172,11 @@
     .handle{width:42px;height:5px;border-radius:999px;background:var(--glb);margin:0 auto 14px}
     .hid{display:none}
     .e{color:var(--mu);text-align:center;padding:28px 16px;border:1px dashed var(--glb);border-radius:22px;font-size:14px;font-weight:500}
-    #tt{position:fixed;left:50%;top:72px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;z-index:60;display:none;font-size:13.5px;font-weight:700;white-space:nowrap}
+    #tt{position:fixed;left:50%;top:24px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;z-index:60;display:none;font-size:13.5px;font-weight:700;white-space:nowrap}
+
+    /* Sign Out Popup */
+    #lo{position:fixed;inset:0;background:rgba(24,29,61,.38);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+    #lo .lo-bx{width:100%;max-width:360px;border-radius:26px;padding:22px 20px;text-align:center}
 
     .lg-wrap{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
     .lg{width:100%;max-width:400px;padding:28px 24px;border-radius:28px}
@@ -205,6 +208,17 @@
 
   <div id="app"></div>
   <div id="sh" onclick="if(event.target===this)closeS()"><div class="bx gls" id="bx"></div></div>
+  <div id="lo" onclick="if(event.target===this)closeLogout()">
+    <div class="lo-bx gls">
+      <div style="font-size:28px;margin-bottom:8px">🚪</div>
+      <h3 style="margin:0 0 6px;font-size:17px;text-transform:none;letter-spacing:-.015em;color:var(--tx)">Sign out of Work Tracker?</h3>
+      <p style="margin:0 0 18px;font-size:13px;color:var(--mu)">Are you sure you want to end your current session?</p>
+      <div class="g2">
+        <button type="button" class="b2" onclick="closeLogout()">Cancel</button>
+        <button type="button" class="b1" onclick="signOutApp()">Sign out</button>
+      </div>
+    </div>
+  </div>
   <div id="tt" class="gls"></div>
 
   <script>
@@ -242,6 +256,8 @@
     const fmt = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short' }) : '–';
     const nm = () => mem.find(m => m.id === me?.id)?.nama || me?.email?.split('@')[0] || 'User';
     const closeS = () => { $('#sh').style.display = 'none'; };
+    const openLogout = () => { $('#lo').style.display = 'flex'; };
+    const closeLogout = () => { $('#lo').style.display = 'none'; };
     const sheet = h => { $('#bx').innerHTML = `<div class="handle"></div>${h}`; $('#sh').style.display = 'flex'; };
 
     const toast = m => {
@@ -271,6 +287,7 @@
     }
 
     async function signOutApp() {
+      closeLogout();
       try {
         clearTimeout(timer);
         if (typeof sb.removeAllChannels === 'function') await sb.removeAllChannels();
@@ -398,7 +415,6 @@
     }
 
     function render() {
-      const titles = { dash: 'Dashboard', hari: 'My Work', tugas: 'Tasks', proyek: 'Projects' };
       const openAll = tasks.filter(t => t.status !== 'selesai');
       const nav = [
         ['dash', '📊', 'Dashboard', prj.filter(p => !['selesai', 'batal'].includes(p.tahap)).length],
@@ -407,7 +423,6 @@
         ['proyek', '📁', 'Projects', prj.length]
       ];
       const instBtn = installPrompt ? `<button type="button" class="pbtn pri" onclick="installApp()">⬇ Install App</button>` : '';
-      const hdrInstBtn = installPrompt ? `<button type="button" class="pbtn pri" onclick="installApp()">Install</button>` : '';
 
       $('#app').innerHTML = `
         <div class="bd ${drawerOpen ? 'open' : ''}" id="drawer_bd" onclick="toggleDrawer(false)"></div>
@@ -425,17 +440,11 @@
             <div class="sb-ft">
               <div class="sb-u"><b>${esc(nm())}</b><span>${esc(me?.email || '')}</span></div>
               ${instBtn}
-              <button type="button" class="pbtn gl" onclick="signOutApp()">Sign out</button>
+              <button type="button" class="pbtn gl" onclick="openLogout()">Sign out</button>
             </div>
           </aside>
           <div class="col">
-            <header class="gls">
-              <div style="display:flex;align-items:center;gap:10px">
-                <button type="button" class="m-btn gl" aria-label="Open menu" onclick="toggleDrawer()">☰</button>
-                <span class="orb"></span><b>${esc(titles[tab])}</b>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px">${hdrInstBtn}<button type="button" class="pbtn gl" onclick="signOutApp()">Sign out</button></div>
-            </header>
+            <button type="button" class="m-btn gls" aria-label="Open menu" onclick="toggleDrawer()">☰</button>
             <main>${({ dash: vDash, hari: vMyWork, tugas: vTasks, proyek: vProjects }[tab])()}</main>
           </div>
         </div>
